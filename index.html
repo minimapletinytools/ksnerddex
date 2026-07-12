@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KSNerdDex - Knife Steel Visualizer</title>
+  <meta name="description" content="Interactive charting, search, and performance analysis tool for knife steels based on Knife Steel Nerds data.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <span class="brand-icon">⚔</span>
+        <div>
+          <h1>KSNerdDex</h1>
+          <p>Knife Steel Nerds Attribute Visualizer</p>
+        </div>
+      </div>
+      
+      <div class="header-controls">
+        <!-- XY Chart Selectors -->
+        <div class="axis-controls">
+          <div class="axis-group">
+            <label for="xAxisSelect">X-Axis:</label>
+            <select id="xAxisSelect">
+              <option value="hardness">Hardness (HRC)</option>
+              <option value="edge_retention" selected>Edge Retention (1-12)</option>
+              <option value="toughness">Toughness (1-10)</option>
+              <option value="corrosion">Corrosion Resistance (0-10)</option>
+            </select>
+          </div>
+          <div class="axis-group">
+            <label for="yAxisSelect">Y-Axis:</label>
+            <select id="yAxisSelect">
+              <option value="hardness">Hardness (HRC)</option>
+              <option value="edge_retention">Edge Retention (1-12)</option>
+              <option value="toughness" selected>Toughness (1-10)</option>
+              <option value="corrosion">Corrosion Resistance (0-10)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Light/Dark Mode Switch -->
+        <button id="themeToggle" class="toggle-btn" title="Toggle Theme" aria-label="Toggle Theme">
+          <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Sun icon default -->
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <!-- Info & Credits Toggle -->
+        <button id="infoToggle" class="toggle-btn" title="About & Credits" aria-label="About & Credits">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="dashboard-grid">
+      
+      <!-- Left Sidebar: Filters & Controls -->
+      <aside class="panel">
+        <div class="panel-header">
+          <h2>Filters</h2>
+        </div>
+        <div class="panel-body">
+          <!-- Search -->
+          <div class="search-container">
+            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input type="text" id="steelSearch" class="search-input" placeholder="Search steel name...">
+          </div>
+
+          <!-- Type Selection -->
+          <div>
+            <h3 class="filter-section-title">Steel Type</h3>
+            <div class="category-toggles">
+              <label class="checkbox-label" for="typeStainless">
+                <input type="checkbox" id="typeStainless" checked>
+                <div class="custom-checkbox"></div>
+                <div class="checkbox-indicator indicator-stainless"></div>
+                <span>Stainless</span>
+              </label>
+              <label class="checkbox-label" for="typeHighAlloy">
+                <input type="checkbox" id="typeHighAlloy" checked>
+                <div class="custom-checkbox"></div>
+                <div class="checkbox-indicator indicator-high-alloy"></div>
+                <span>High Alloy / High Speed</span>
+              </label>
+              <label class="checkbox-label" for="typeCarbon">
+                <input type="checkbox" id="typeCarbon" checked>
+                <div class="custom-checkbox"></div>
+                <div class="checkbox-indicator indicator-carbon"></div>
+                <span>Carbon / Low Alloy</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Additional Preferences -->
+          <div>
+            <h3 class="filter-section-title">Options</h3>
+            <div class="setting-switch" style="margin-bottom: 12px;">
+              <label for="hideMultipleHardness">Hide Multiple Hardnesses</label>
+              <label class="switch">
+                <input type="checkbox" id="hideMultipleHardness">
+                <span class="slider-switch"></span>
+              </label>
+            </div>
+            <div class="setting-switch">
+              <label for="showGraphLabels">Show Steel Labels</label>
+              <label class="switch">
+                <input type="checkbox" id="showGraphLabels" checked>
+                <span class="slider-switch"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center: Chart Area -->
+      <main class="panel chart-panel">
+        <div class="panel-header">
+          <h2 id="chartTitle">Steel Attributes Comparison</h2>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="mainChart"></canvas>
+        </div>
+      </main>
+
+      <!-- Right Sidebar: Interactive Legend -->
+      <aside class="panel legend-panel">
+        <div class="panel-header">
+          <h2>Active Steels (<span id="activeCount">0</span>)</h2>
+        </div>
+        <ul id="legendList" class="legend-list">
+          <!-- Populate dynamically in JS -->
+        </ul>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- Slide-Out Steel Detail Drawer -->
+  <div id="detailDrawer" class="detail-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <span id="drawerBadge" class="steel-type-badge badge-stainless">Stainless</span>
+        <h3 id="drawerSteelName">MagnaCut</h3>
+      </div>
+      <button class="close-drawer" id="closeDrawer" title="Close details">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    
+    <div class="drawer-body">
+      <!-- Description -->
+      <p id="drawerDescription" class="drawer-desc">
+        Designed by Larrin Thomas specifically for knives, MagnaCut combines CPM-4V class toughness and edge retention with class-leading stainless properties.
+      </p>
+
+      <!-- Metadata Cards (Price and Typical HRC) -->
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span class="meta-label">Typical Hardness</span>
+          <span class="meta-value" id="drawerHrc">62.5 HRC</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Price Tier</span>
+          <span class="meta-value price-stars" id="drawerPrice">$$$</span>
+        </div>
+      </div>
+
+      <!-- Attributes Progress Bars (General Ratings) -->
+      <div>
+        <h4 class="filter-section-title">General Performance Ratings</h4>
+        <div class="attr-gauges">
+          <div class="gauge-group">
+            <div class="gauge-info">
+              <span>Toughness (Impact Resistance)</span>
+              <span id="gaugeToughnessVal">7.0/10</span>
+            </div>
+            <div class="gauge-bar-bg">
+              <div id="gaugeToughnessFill" class="gauge-bar-fill fill-toughness" style="width: 70%"></div>
+            </div>
+          </div>
+          
+          <div class="gauge-group">
+            <div class="gauge-info">
+              <span>Edge Retention (Wear Resistance)</span>
+              <span id="gaugeEdgeVal">5.0/12</span>
+            </div>
+            <div class="gauge-bar-bg">
+              <div id="gaugeEdgeFill" class="gauge-bar-fill fill-edge" style="width: 41.6%"></div>
+            </div>
+          </div>
+
+          <div class="gauge-group">
+            <div class="gauge-info">
+              <span>Corrosion Resistance</span>
+              <span id="gaugeCorrosionVal">9.5/10</span>
+            </div>
+            <div class="gauge-bar-bg">
+              <div id="gaugeCorrosionFill" class="gauge-bar-fill fill-corrosion" style="width: 95%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chemical Composition -->
+      <div>
+        <h4 class="filter-section-title">Chemical Composition</h4>
+        <div id="compositionContainer" class="composition-list">
+          <!-- Populate dynamically in JS -->
+        </div>
+      </div>
+
+      <!-- Variants Table -->
+      <div class="variants-section">
+        <h4 class="filter-section-title">Tested Hardness Points</h4>
+        <table>
+          <thead>
+            <tr>
+              <th>Hardness</th>
+              <th>Toughness</th>
+              <th>Edge Retention</th>
+            </tr>
+          </thead>
+          <tbody id="variantsTableBody">
+            <!-- Populate dynamically in JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- About & Credits Modal -->
+  <div id="infoModal" class="modal">
+    <div class="modal-content panel">
+      <div class="panel-header">
+        <h2>About KSNerdDex</h2>
+        <button class="close-drawer" id="closeModal" title="Close info">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="panel-body modal-body">
+        <p><strong>KSNerdDex</strong> is an interactive database visualizer designed to compare knife steel properties based entirely on testing by metallurgical engineer Dr. Larrin Thomas.</p>
+        <div class="credit-card">
+          <h4>Credits & Source</h4>
+          <p>All data, rating scales, and compositional details are sourced directly from <a href="https://knifesteelnerds.com" target="_blank" rel="noopener">Knife Steel Nerds</a>. Dr. Thomas's rigorous testing brings scientific clarity to knife metallurgy.</p>
+        </div>
+        <div class="patreon-card">
+          <h4>Support the Research</h4>
+          <p>Larrin's work and experiments are funded by the community. Consider supporting him on Patreon to enable future testing:</p>
+          <a href="https://www.patreon.com/Knifesteelnerds" target="_blank" rel="noopener" class="patreon-link">
+            <span>🧡</span> Support on Patreon
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Database script -->
+  <script src="steels.js"></script>
+  <!-- Main application script -->
+  <script src="app.js"></script>
+</body>
+</html>
