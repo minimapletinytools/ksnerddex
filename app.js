@@ -947,9 +947,9 @@ document.addEventListener('DOMContentLoaded', () => {
       this.xLabel = ''; this.yLabel = ''; this.zLabel = '';
       this.xKey = ''; this.yKey = ''; this.zKey = '';
       this.zFocus = 0.5;  // normalized 0–1
-      this.FOCUS_W = 0.18; // width of focus band
+      this.FOCUS_W = 0.20; // width of focus band
       this.Z_ANG = 32 * Math.PI / 180;
-      this.Z_SCALE = 0.28;
+      this.Z_SCALE = 0.38; // bigger = more visible depth separation between layers
       this._hits = [];
       this._raf = null;
       this._resizeObs = new ResizeObserver(() => this._syncSize());
@@ -1054,15 +1054,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const zn = this._norm(pt.z, this.zRange);
         const { x, y } = this._project(xn, yn, zn, L);
 
-        // Focus effect
+        // Focus effect — nothing fades below 25% so everything stays readable,
+        // but in-focus layer is clearly bright/large vs out-of-focus ghost layer
         const dist = Math.abs(zn - this.zFocus);
         const hw   = this.FOCUS_W / 2;
-        const t    = dist <= hw ? 1 : Math.max(0.07, 1 - (dist - hw) / 0.35);
-        const r    = 5 * (0.45 + 0.65 * t);
+        // t=1 in focus band, falls to 0.25 floor over ~0.55 of the z-range
+        const t    = dist <= hw ? 1 : Math.max(0.25, 1 - (dist - hw) / 0.55);
+        // size: in-focus 5.5px, out-of-focus minimum 3.75px
+        const r    = 5 * (0.65 + 0.45 * t);
         const isH  = hoveredSteelName === pt.s.name;
         const isSel = selectedSteelName === pt.s.name;
-        const fr   = isH ? r * 1.45 : r;
-        const alpha = t * (isH || isSel ? 1 : 0.82);
+        const fr   = isH ? r * 1.4 : r;
+        const alpha = t * (isH || isSel ? 1.0 : 0.88);
 
         ctx.save();
         ctx.globalAlpha = alpha;
@@ -1085,16 +1088,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         ctx.restore();
 
-        // Label for in-focus points
-        if (t > 0.55) {
-          ctx.save();
-          ctx.globalAlpha = Math.min(1, t * 1.3);
-          ctx.fillStyle = tc;
-          ctx.font = `bold 9px Inter, sans-serif`;
-          ctx.textBaseline = 'middle';
-          ctx.fillText(pt.s.name, x + fr + 4, y);
-          ctx.restore();
-        }
+        // Labels: show for all points, opacity tracks t so out-of-focus labels
+        // recede but never fully vanish (t floor is 0.25 → label at ~33% opacity)
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, t * 1.3) * (isH ? 1 : 0.9);
+        ctx.fillStyle = tc;
+        ctx.font = t > 0.7 ? `bold 9px Inter, sans-serif` : `9px Inter, sans-serif`;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(pt.s.name, x + fr + 4, y);
+        ctx.restore();
 
         this._hits.push({ x, y, r: Math.max(fr, 5), s: pt.s, v: pt.v });
       }
