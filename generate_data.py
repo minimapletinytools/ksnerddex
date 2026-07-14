@@ -25,12 +25,14 @@ if os.path.exists(per_hrc_path):
     # These produce TCC values of 55-200 that cannot be compared to the 2022/2024
     # absolute-mm charts (where even a low-retention steel is 300+ mm).
     # Exclude them by source filename to avoid mixing units.
+    # These tables use a relative scale (440C = 100) rather than absolute mm.
+    # Exclude their TCC values to avoid mixing units; they may still have
+    # valid ft-lbs data so only the catra_tcc_mm field is zeroed.
     RELATIVE_SCALE_SOURCES = {
         "A2-catra-table.jpg",
         "AEB-L-edge-retention-table.jpg",
-        # VG10-catra-table and S45VN-comparison tables appear to have mixed scales too;
-        # exclude their TCC values — they still contribute ft-lbs data where applicable
         "VG10-catra-table.jpg",
+        "S45VN-comparison-catra-table.jpg",
     }
 
     for p in raw_points:
@@ -64,16 +66,22 @@ def _name_matches(a, b):
             return True
     return False
 
+def median(values):
+    s = sorted(v for v in values if v is not None)
+    if not s:
+        return None
+    mid = len(s) // 2
+    return s[mid] if len(s) % 2 else (s[mid - 1] + s[mid]) / 2
+
 def lookup_for_variant(steel_name, variant_hrc, all_variant_hrcs=None):
     """
     Return (catra_tcc_mm, toughness_ft_lbs) for the given steel at the given
     hardness, or (None, None) if no sufficiently close match exists.
 
-    Tolerance rules:
-    - If the steel has only one variant, use a generous 2.0 HRC window
-      (the single test point is the best we have regardless of exact HRC).
-    - If the steel has multiple variants, use a tighter 1.2 HRC window so
-      we don't accidentally assign a 58-HRC test result to a 62-HRC variant.
+    Takes the MEDIAN of all readings within the tolerance window so that a
+    single vision-extraction misread doesn't dominate the result.
+
+    Tolerance: ±2.0 HRC for single-variant steels, ±1.2 for multi-variant.
     """
     candidates = [p for p in per_hrc_points if _name_matches(steel_name, p['name'])]
     if not candidates:
@@ -82,13 +90,13 @@ def lookup_for_variant(steel_name, variant_hrc, all_variant_hrcs=None):
     single_variant = (all_variant_hrcs is None or len(all_variant_hrcs) <= 1)
     tolerance = 2.0 if single_variant else 1.2
 
-    candidates.sort(key=lambda p: abs(p['hardness_rc'] - variant_hrc))
-    best = candidates[0]
-
-    if abs(best['hardness_rc'] - variant_hrc) > tolerance:
+    in_window = [p for p in candidates if abs(p['hardness_rc'] - variant_hrc) <= tolerance]
+    if not in_window:
         return None, None
 
-    return best.get('catra_tcc_mm'), best.get('toughness_ft_lbs')
+    tcc  = median([p.get('catra_tcc_mm')  for p in in_window])
+    ftlb = median([p.get('toughness_ft_lbs') for p in in_window])
+    return tcc, ftlb
 
 # Metallurgical specifications and typical/tested hardness values from Knife Steel Nerds articles
 # Larrin Thomas targets 61 HRC (Rc) for the standard baseline of most steels in his tests.

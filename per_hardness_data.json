@@ -1,0 +1,3572 @@
+[
+  {
+    "name": "M390/20CV",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": 180,
+    "toughness_ft_lbs": null,
+    "src": "2019-04-22-a2-steel-history-and-properties/A2-catra-table.jpg"
+  },
+  {
+    "name": "M4",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 168,
+    "toughness_ft_lbs": null,
+    "src": "2019-04-22-a2-steel-history-and-properties/A2-catra-table.jpg"
+  },
+  {
+    "name": "S30V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 149,
+    "toughness_ft_lbs": null,
+    "src": "2019-04-22-a2-steel-history-and-properties/A2-catra-table.jpg"
+  },
+  {
+    "name": "Elmax",
+    "hardness_rc": 60.5,
+    "catra_tcc_mm": 142,
+    "toughness_ft_lbs": null,
+    "src": "2019-04-22-a2-steel-history-and-properties/A2-catra-table.jpg"
+  },
+  {
+    "name": "Vanadis 4 Extra",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 132,
+    "toughness_ft_lbs": null,
+    "src": "2019-04-22-a2-steel-history-and-properties/A2-catra-table.jpg"
+  },
+  {
+    "name": "S35VN",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 132,
+    "toughness_ft_lbs": null,
+    "src": "2019-04-22-a2-steel-history-and-properties/A2-catra-table.jpg"
+  },
+  {
+    "name": "3V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 126,
+    "toughness_ft_lbs": null,
+    "src": "2019-04-22-a2-steel-history-and-properties/A2-catra-table.jpg"
+  },
+  {
+    "name": "D2",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 124,
+    "toughness_ft_lbs": null,
+    "src": "2019-04-22-a2-steel-history-and-properties/A2-catra-table.jpg"
+  },
+  {
+    "name": "154CM",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": 120,
+    "toughness_ft_lbs": null,
+    "src": "2019-04-22-a2-steel-history-and-properties/A2-catra-table.jpg"
+  },
+  {
+    "name": "N690",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": 118,
+    "toughness_ft_lbs": null,
+    "src": "2019-04-22-a2-steel-history-and-properties/A2-catra-table.jpg"
+  },
+  {
+    "name": "440C",
+    "hardness_rc": 59,
+    "catra_tcc_mm": 100,
+    "toughness_ft_lbs": null,
+    "src": "2019-04-22-a2-steel-history-and-properties/A2-catra-table.jpg"
+  },
+  {
+    "name": "A2",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 85,
+    "toughness_ft_lbs": null,
+    "src": "2019-04-22-a2-steel-history-and-properties/A2-catra-table.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 55,
+    "toughness_ft_lbs": null,
+    "src": "2019-04-22-a2-steel-history-and-properties/A2-catra-table.jpg"
+  },
+  {
+    "name": "M390/20CV",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": 180,
+    "toughness_ft_lbs": null,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-edge-retention-table.jpg"
+  },
+  {
+    "name": "M4",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 168,
+    "toughness_ft_lbs": null,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-edge-retention-table.jpg"
+  },
+  {
+    "name": "S30V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 149,
+    "toughness_ft_lbs": null,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-edge-retention-table.jpg"
+  },
+  {
+    "name": "Elmax",
+    "hardness_rc": 60.5,
+    "catra_tcc_mm": 142,
+    "toughness_ft_lbs": null,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-edge-retention-table.jpg"
+  },
+  {
+    "name": "Vanadis 4 Extra",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 132,
+    "toughness_ft_lbs": null,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-edge-retention-table.jpg"
+  },
+  {
+    "name": "S35VN",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 132,
+    "toughness_ft_lbs": null,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-edge-retention-table.jpg"
+  },
+  {
+    "name": "3V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 126,
+    "toughness_ft_lbs": null,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-edge-retention-table.jpg"
+  },
+  {
+    "name": "D2",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 124,
+    "toughness_ft_lbs": null,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-edge-retention-table.jpg"
+  },
+  {
+    "name": "154CM",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": 120,
+    "toughness_ft_lbs": null,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-edge-retention-table.jpg"
+  },
+  {
+    "name": "N690",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": 118,
+    "toughness_ft_lbs": null,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-edge-retention-table.jpg"
+  },
+  {
+    "name": "440C",
+    "hardness_rc": 59,
+    "catra_tcc_mm": 100,
+    "toughness_ft_lbs": null,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-edge-retention-table.jpg"
+  },
+  {
+    "name": "A2",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 85,
+    "toughness_ft_lbs": null,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-edge-retention-table.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 55,
+    "toughness_ft_lbs": null,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-edge-retention-table.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 37.5,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-hardness-toughness2.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 33,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-hardness-toughness2.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 61.3,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 23,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-hardness-toughness2.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 61.4,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 24.5,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-hardness-toughness2.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 23,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-hardness-toughness2.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 61.3,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 19.5,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-hardness-toughness2.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 61.6,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 11.5,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-hardness-toughness2.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 62.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 19.5,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-hardness-toughness2.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 63,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 18,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-hardness-toughness2.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 64.2,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 12,
+    "src": "2019-03-04-all-about-aeb-l/AEB-L-hardness-toughness2.jpg"
+  },
+  {
+    "name": "Rex 121",
+    "hardness_rc": 72,
+    "catra_tcc_mm": 1150,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "Maxamet",
+    "hardness_rc": 68,
+    "catra_tcc_mm": 1000,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "Vanadis 60",
+    "hardness_rc": 67,
+    "catra_tcc_mm": 950,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "Z-Max",
+    "hardness_rc": 68,
+    "catra_tcc_mm": 950,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "15V",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 825,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "S125V",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 800,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "S90V",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 760,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "S110V",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 740,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "M398",
+    "hardness_rc": 64,
+    "catra_tcc_mm": 700,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "10V",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 700,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "K390",
+    "hardness_rc": 64,
+    "catra_tcc_mm": 685,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "ZDP-189",
+    "hardness_rc": 67,
+    "catra_tcc_mm": 685,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "Vanadis 8",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 640,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "S60V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 625,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "204P",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 620,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "CPM T15",
+    "hardness_rc": 66,
+    "catra_tcc_mm": 620,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "Vancron",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 600,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "Rex 76",
+    "hardness_rc": 68,
+    "catra_tcc_mm": 595,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "Rex 45",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 580,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "530V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 560,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "Elmax",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 555,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "xHP",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 555,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "MagnaCut",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 555,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "CPM-M4",
+    "hardness_rc": 64,
+    "catra_tcc_mm": 540,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "SG2",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 525,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "H27",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 520,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "S35VN",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 510,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "K6BB",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 510,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "CPM-1V",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 510,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "M2",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 505,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "D2",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 490,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "ApexUltra",
+    "hardness_rc": 67,
+    "catra_tcc_mm": 490,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "CPM-CruWear",
+    "hardness_rc": 64,
+    "catra_tcc_mm": 490,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "L2562",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 480,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "Blue Super",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 470,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "14C28N",
+    "hardness_rc": 57,
+    "catra_tcc_mm": 450,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "440C",
+    "hardness_rc": 59,
+    "catra_tcc_mm": 430,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "Niolox",
+    "hardness_rc": 59,
+    "catra_tcc_mm": 420,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "B01N",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 415,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "BG13Mo",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 415,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "LC200N",
+    "hardness_rc": 57,
+    "catra_tcc_mm": 415,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "Nitro-V",
+    "hardness_rc": 59,
+    "catra_tcc_mm": 410,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "Caddie",
+    "hardness_rc": 59,
+    "catra_tcc_mm": 410,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "1.244",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 415,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "10V9",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 415,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "52100",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 325,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "V-Toku2",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 400,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "26C3",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 400,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "GruForgeV",
+    "hardness_rc": 59,
+    "catra_tcc_mm": 380,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "80CrV2",
+    "hardness_rc": 57,
+    "catra_tcc_mm": 360,
+    "toughness_ft_lbs": null,
+    "src": "2025-04-15-cpm-3v-still-the-best-high-toughness-steel/CATRA-edge-retention-3-7-2024.png"
+  },
+  {
+    "name": "Rex 121",
+    "hardness_rc": 70,
+    "catra_tcc_mm": 1150,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "Maxamet",
+    "hardness_rc": 68,
+    "catra_tcc_mm": 1010,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "Z-Max",
+    "hardness_rc": 69,
+    "catra_tcc_mm": 950,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "15V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 880,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "S125V",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 840,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "M398",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 805,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "10V",
+    "hardness_rc": 64,
+    "catra_tcc_mm": 795,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "S90V",
+    "hardness_rc": 59,
+    "catra_tcc_mm": 780,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "S110V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 770,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "K390",
+    "hardness_rc": 64,
+    "catra_tcc_mm": 730,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "ZDP-189",
+    "hardness_rc": 66,
+    "catra_tcc_mm": 720,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "Vanadis 8",
+    "hardness_rc": 58,
+    "catra_tcc_mm": 670,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "S60V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 660,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "CPM T15",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 665,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "Vancron",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 640,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "204P",
+    "hardness_rc": 59,
+    "catra_tcc_mm": 620,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "Rex 76",
+    "hardness_rc": 70,
+    "catra_tcc_mm": 615,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "Rex 45",
+    "hardness_rc": 68,
+    "catra_tcc_mm": 600,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "S30V",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 565,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "Elmax",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 560,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "XHP",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 570,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "S45VN",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 555,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "MagnaCut",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 555,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "CPM-M4",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 555,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "Vanax",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 540,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "SPY27",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 540,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "4V",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 535,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "SG2",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 525,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "CPM CruWear",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 525,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "S35VN",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 510,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "M2",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 490,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "ApexUltra",
+    "hardness_rc": 72,
+    "catra_tcc_mm": 490,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "D2",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 480,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "CPM-154",
+    "hardness_rc": 59,
+    "catra_tcc_mm": 470,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "3V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 460,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "VG10",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 455,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "14C28N",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 445,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "440C",
+    "hardness_rc": 57,
+    "catra_tcc_mm": 425,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "Niolox",
+    "hardness_rc": 59,
+    "catra_tcc_mm": 415,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "BD1N",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 390,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "LC200N",
+    "hardness_rc": 59,
+    "catra_tcc_mm": 380,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 375,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "Nitro-V",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 360,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "A8 Mod",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 355,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "A2",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 340,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "CD#1",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 355,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "1.2519",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 345,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "1.2562",
+    "hardness_rc": 67,
+    "catra_tcc_mm": 355,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "52100",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 325,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "Caldie",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 320,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "1.2442",
+    "hardness_rc": 64,
+    "catra_tcc_mm": 330,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "Blue Super",
+    "hardness_rc": 67,
+    "catra_tcc_mm": 335,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "CruForgeV",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 290,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "1095",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 305,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "V-Toku2",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 315,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "26C3",
+    "hardness_rc": 64,
+    "catra_tcc_mm": 300,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "80CrV2",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 275,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "O1",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 270,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "8670",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 265,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "420",
+    "hardness_rc": 56,
+    "catra_tcc_mm": 310,
+    "toughness_ft_lbs": null,
+    "src": "CATRA-edge-retention-8-23-2022.jpg"
+  },
+  {
+    "name": "Cru-wear (1975F, cryo 12h, 4 tempers, 400F)",
+    "hardness_rc": 60.8,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8.7,
+    "src": "Cruwear-toughness-data2.jpg"
+  },
+  {
+    "name": "Z-wear (1950F, cryo 0h, 4 tempers, 1000F)",
+    "hardness_rc": 59.4,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 21,
+    "src": "Cruwear-toughness-data2.jpg"
+  },
+  {
+    "name": "Z-wear (1950F, cryo 1h, 4 tempers, 400F)",
+    "hardness_rc": 61.6,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 23.3,
+    "src": "Cruwear-toughness-data2.jpg"
+  },
+  {
+    "name": "Z-wear (1950F, cryo 36h, 4 tempers, 400F)",
+    "hardness_rc": 61.2,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 23.3,
+    "src": "Cruwear-toughness-data2.jpg"
+  },
+  {
+    "name": "Z-wear (1950F, cryo 0h, 4 tempers, 400F)",
+    "hardness_rc": 59.9,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 22.3,
+    "src": "Cruwear-toughness-data2.jpg"
+  },
+  {
+    "name": "Z-wear (1990F, cryo 0h, 4 tempers, 1000F)",
+    "hardness_rc": 60.6,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 18.2,
+    "src": "Cruwear-toughness-data2.jpg"
+  },
+  {
+    "name": "Z-wear (1925F, cryo 12h, 4 tempers, 1000F)",
+    "hardness_rc": 58.4,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 22.7,
+    "src": "Cruwear-toughness-data2.jpg"
+  },
+  {
+    "name": "Z-wear (1950F, cryo 12h, 2 tempers, 400F)",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 18.1,
+    "src": "Cruwear-toughness-data2.jpg"
+  },
+  {
+    "name": "Z-wear (1950F, cryo 12h, 3 tempers, 400F)",
+    "hardness_rc": 61.9,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 22.5,
+    "src": "Cruwear-toughness-data2.jpg"
+  },
+  {
+    "name": "Z-wear (1950F, cryo 12h, 4 tempers, 400F)",
+    "hardness_rc": 61.7,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 20.1,
+    "src": "Cruwear-toughness-data2.jpg"
+  },
+  {
+    "name": "Z-Tuff",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 46,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "3V",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 35,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "A8 Mod",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 29,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "Caldie",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 37,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "CPM M4",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 18,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "Z-Wear/CPM CruWear",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 22,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "A2",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 15,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "Vanadis 8",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 12,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "PSF27",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 10,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "D2",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "CPM-D2",
+    "hardness_rc": 63,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 11,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "V4E",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 14,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "10V",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "M2",
+    "hardness_rc": 64.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 4,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "15V",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "CPM-T15",
+    "hardness_rc": 66,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 10,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "Rex 45",
+    "hardness_rc": 66.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 12,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "Rex 76",
+    "hardness_rc": 67,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "Rex 121",
+    "hardness_rc": 67,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 3,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "Maxamet",
+    "hardness_rc": 68,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "Z-Max",
+    "hardness_rc": 69,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 3,
+    "src": "high-alloy-toughness-5-7-2021.jpg"
+  },
+  {
+    "name": "Z-Tuff",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 46,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "3V",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 35,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "A8 Mod",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 29,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "Caldie",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 37,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "CPM M4",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 18,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "Z-Wear/CPM CruWear",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 22,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "A2",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 15,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "Vanadis 8",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 12,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "Vancron",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 10,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "PSF27",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 9,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "D2",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "CPM-D2",
+    "hardness_rc": 63,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 11,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "V4E",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 14,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "10V",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "M2",
+    "hardness_rc": 64.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 4,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "15V",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "CPM-T15",
+    "hardness_rc": 66,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 10,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "Rex 45",
+    "hardness_rc": 66.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 12,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "Rex 76",
+    "hardness_rc": 67,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "Rex 121",
+    "hardness_rc": 67,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 3,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "Maxamet",
+    "hardness_rc": 68,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "Z-Max",
+    "hardness_rc": 69,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 3,
+    "src": "high-alloy-toughness-7-20-22.png"
+  },
+  {
+    "name": "CPM-CruWear",
+    "hardness_rc": 61.8,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 22.5,
+    "src": "K390-toughness-summary.png"
+  },
+  {
+    "name": "Vanadis 8",
+    "hardness_rc": 60.8,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 11.8,
+    "src": "K390-toughness-summary.png"
+  },
+  {
+    "name": "Vanadis 4 Extra",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 13.5,
+    "src": "K390-toughness-summary.png"
+  },
+  {
+    "name": "K390",
+    "hardness_rc": 66.4,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "K390-toughness-summary.png"
+  },
+  {
+    "name": "CPM-10V",
+    "hardness_rc": 60.8,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8.5,
+    "src": "K390-toughness-summary.png"
+  },
+  {
+    "name": "CPM-15V",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 4.2,
+    "src": "K390-toughness-summary.png"
+  },
+  {
+    "name": "8670",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 51,
+    "src": "low-alloy-steel-toughness-8-19-22.png"
+  },
+  {
+    "name": "5160",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 45,
+    "src": "low-alloy-steel-toughness-8-19-22.png"
+  },
+  {
+    "name": "L6",
+    "hardness_rc": 58,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 45,
+    "src": "low-alloy-steel-toughness-8-19-22.png"
+  },
+  {
+    "name": "1084",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 28,
+    "src": "low-alloy-steel-toughness-8-19-22.png"
+  },
+  {
+    "name": "80CrV2",
+    "hardness_rc": 60.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 38,
+    "src": "low-alloy-steel-toughness-8-19-22.png"
+  },
+  {
+    "name": "52100",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 35,
+    "src": "low-alloy-steel-toughness-8-19-22.png"
+  },
+  {
+    "name": "O1",
+    "hardness_rc": 58.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 15,
+    "src": "low-alloy-steel-toughness-8-19-22.png"
+  },
+  {
+    "name": "1095",
+    "hardness_rc": 57.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 10,
+    "src": "low-alloy-steel-toughness-8-19-22.png"
+  },
+  {
+    "name": "26C3",
+    "hardness_rc": 60.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 13,
+    "src": "low-alloy-steel-toughness-8-19-22.png"
+  },
+  {
+    "name": "V-Toku2",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 13,
+    "src": "low-alloy-steel-toughness-8-19-22.png"
+  },
+  {
+    "name": "CruForgeV",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5,
+    "src": "low-alloy-steel-toughness-8-19-22.png"
+  },
+  {
+    "name": "ApexUltra",
+    "hardness_rc": 66.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "low-alloy-steel-toughness-8-19-22.png"
+  },
+  {
+    "name": "1.2519/1.2442",
+    "hardness_rc": 63,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "low-alloy-steel-toughness-8-19-22.png"
+  },
+  {
+    "name": "Blue Super/1.2562",
+    "hardness_rc": 66.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5,
+    "src": "low-alloy-steel-toughness-8-19-22.png"
+  },
+  {
+    "name": "1.4116",
+    "hardness_rc": 57.2,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7.5,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "S60V",
+    "hardness_rc": 58,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "Elmax",
+    "hardness_rc": 58.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 10.5,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "40CP",
+    "hardness_rc": 59.3,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "Niolox",
+    "hardness_rc": 59.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7.5,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "S30V",
+    "hardness_rc": 59.8,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5.5,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "154CM",
+    "hardness_rc": 59.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "Vanax",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 11,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "VG10",
+    "hardness_rc": 60.3,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5.5,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "S90V",
+    "hardness_rc": 60.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 4.5,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "XHP",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 9.5,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "SG2",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 6.5,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "S45VN",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 6.5,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "M398",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 4.5,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "SPY27",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 6.5,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "M390",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "Nitro-V",
+    "hardness_rc": 62.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8.5,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "S35VN",
+    "hardness_rc": 62.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 6,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "N690/S110V",
+    "hardness_rc": 63.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 3.5,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "S125V",
+    "hardness_rc": 63.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 3,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "CPM-154",
+    "hardness_rc": 64.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5.5,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "ZDP-189",
+    "hardness_rc": 64.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 4,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 64.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 12,
+    "src": "M398-toughness-chart.jpg"
+  },
+  {
+    "name": "Rex 121",
+    "hardness_rc": 71,
+    "catra_tcc_mm": 1010,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "Z-Max",
+    "hardness_rc": 70,
+    "catra_tcc_mm": 905,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "15V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 875,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "S125V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 830,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "M398",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 808,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "10V",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 800,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "S90V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 780,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "S110V",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 775,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "K390",
+    "hardness_rc": 64,
+    "catra_tcc_mm": 730,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "ZDP-189",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 725,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "Vanadis 8",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 675,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "S60V",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 660,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "204P",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": 620,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "S30V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 585,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "Elmax",
+    "hardness_rc": 62.5,
+    "catra_tcc_mm": 580,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "S45VN",
+    "hardness_rc": 62.5,
+    "catra_tcc_mm": 575,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "MagnaCut",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 575,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "CPM-M4",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 555,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "Vanax",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 550,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "4V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 535,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "SG2",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 530,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "CPM CruWear",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 530,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "S35VN",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 500,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "D2",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 490,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "M2",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 490,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "CPM-154",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 460,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "3V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 455,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "VG10",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 460,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "440C",
+    "hardness_rc": 56,
+    "catra_tcc_mm": 425,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "14C28N",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 435,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "Niolox",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 415,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "BD1N",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 400,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "LC200N",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 385,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 64,
+    "catra_tcc_mm": 410,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "Nitro-V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 355,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "A8 Mod",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 350,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "A2",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 350,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "52100",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": 335,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "CD#1",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 355,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "1.2519",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 345,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "1.2562",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 350,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "1.2442",
+    "hardness_rc": 63.5,
+    "catra_tcc_mm": 325,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "Blue Super",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 330,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "Caldie",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 315,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "V-Toku2",
+    "hardness_rc": 64,
+    "catra_tcc_mm": 305,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "CruForgeV",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 285,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "1095",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 295,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "26C3",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 295,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "O1",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 275,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "8670",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 270,
+    "toughness_ft_lbs": null,
+    "src": "magnacut-edge-retention-chart.jpg"
+  },
+  {
+    "name": "3V",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 38,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "A8 Mod",
+    "hardness_rc": 58.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 30,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "Z-Tuff",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 46,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "Caldie",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 36,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "CPM M4",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 22,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "Z-Wear/CPM CruWear",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 22,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "A2",
+    "hardness_rc": 59.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 17,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "Vanadis 8",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 13,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "PSF27",
+    "hardness_rc": 59.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 12,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "D2",
+    "hardness_rc": 60.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "CPM-D2",
+    "hardness_rc": 63,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 12,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "V4E",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 17,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "MagnaCut",
+    "hardness_rc": 66.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 15,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "10V",
+    "hardness_rc": 65.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "M2",
+    "hardness_rc": 64.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 3,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "15V",
+    "hardness_rc": 64.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 3,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "Maxamet",
+    "hardness_rc": 68,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 3,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "Rex 121",
+    "hardness_rc": 67.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 2.5,
+    "src": "magnacut-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 40,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "NioMax",
+    "hardness_rc": 63,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 30,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "Z-Finit",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 32,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "19C27",
+    "hardness_rc": 58.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 25,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "MagnaCut",
+    "hardness_rc": 60.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 20,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "14C28N",
+    "hardness_rc": 60.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 27,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "Nitro-V",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 20,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "Elmax",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 11,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "40CP",
+    "hardness_rc": 59.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 16,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "Vanax",
+    "hardness_rc": 60.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 10,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "XHP",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 10,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "S35VN",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 9,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "1.4116",
+    "hardness_rc": 57,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "S60V",
+    "hardness_rc": 58,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "SG2/VG10",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "S45VN",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "Niolox",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 9,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "S30V/154CM",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "SPY27",
+    "hardness_rc": 62.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "N690/S110V",
+    "hardness_rc": 63,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "M390/20CV/204P",
+    "hardness_rc": 63,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 4,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "CPM-154",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 10,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "ZDP-189",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 4,
+    "src": "magnacut-stainless-toughness.jpg"
+  },
+  {
+    "name": "MagnaMax",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 12.3,
+    "src": "MagnaMax-vs-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "K390",
+    "hardness_rc": 62.2,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 9.5,
+    "src": "MagnaMax-vs-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "CPM-10V",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7.8,
+    "src": "MagnaMax-vs-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "Vanadis 8",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 10.5,
+    "src": "MagnaMax-vs-non-stainless-toughness.jpg"
+  },
+  {
+    "name": "S125V",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 241,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "S90V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 197,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "M390/20CV (61.5 Rc)",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": 180,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "M390/20CV (60.5 Rc)",
+    "hardness_rc": 60.5,
+    "catra_tcc_mm": 169,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "M4",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 168,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "ZDP-189",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 162,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "S30V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 149,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "XHP",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 144,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "Elmax",
+    "hardness_rc": 60.5,
+    "catra_tcc_mm": 142,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "Vanadis 4 Extra",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 132,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "S35VN",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 132,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "3V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 126,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "D2",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 124,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "154CM",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": 120,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "N690",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": 118,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "NioMax (62 Rc)",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 113,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "NioMax (59 Rc)",
+    "hardness_rc": 59,
+    "catra_tcc_mm": 103,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "440C",
+    "hardness_rc": 59,
+    "catra_tcc_mm": 100,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "A2",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 85,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "AEB-L (62 Rc)",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 64,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "AEB-L (60 Rc)",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 55,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "O1",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 50,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "52100",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 50,
+    "toughness_ft_lbs": null,
+    "src": "S45VN-comparison-catra-table.jpg"
+  },
+  {
+    "name": "X50",
+    "hardness_rc": 57.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7.5,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "19C27",
+    "hardness_rc": 58.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 23,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "Z-Finit (upper)",
+    "hardness_rc": 58.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 32,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "Z-Finit (lower)",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 22,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "Elmax",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "40CP",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 15,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "Niolox",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "CPM-154",
+    "hardness_rc": 59.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 22,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "Vanax",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 12,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "S30V",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "AEB-L (60 Rc)",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 34,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "AEB-L (61 Rc)",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 32,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "AEB-L (62 Rc)",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 28,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "AEB-L (64 Rc)",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 12,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "Nitro-V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 22,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "NioMax (upper)",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 28,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "NioMax (lower)",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 16,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "S35VN (61 Rc)",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 9,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "S35VN (62 Rc)",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 6,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "S45VN",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "M390/20CV (62 Rc)",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 6.5,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "M390/20CV (64 Rc)",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "N690",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5,
+    "src": "S45VN-toughness-chart-1.jpg"
+  },
+  {
+    "name": "S45VN (1950F upper)",
+    "hardness_rc": 60.1,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5.2,
+    "src": "S45VN-toughness-chart.jpg"
+  },
+  {
+    "name": "S45VN (1950F lower)",
+    "hardness_rc": 60.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 4.7,
+    "src": "S45VN-toughness-chart.jpg"
+  },
+  {
+    "name": "S45VN (2000F)",
+    "hardness_rc": 61.3,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 6.2,
+    "src": "S45VN-toughness-chart.jpg"
+  },
+  {
+    "name": "420HC",
+    "hardness_rc": 57.3,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 41,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "1.4116",
+    "hardness_rc": 57.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7.5,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "440C",
+    "hardness_rc": 58,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 11,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "S60V",
+    "hardness_rc": 58,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "19C27",
+    "hardness_rc": 58.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 23,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "LC200N (upper)",
+    "hardness_rc": 58.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 32,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "LC200N (lower)",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 27,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "Elmax",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "MagnaCut",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 20,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "8Cr13MoV/AUS8",
+    "hardness_rc": 59.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 17,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "40CP",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 13,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "Niolox",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "S30V/154CM",
+    "hardness_rc": 59.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "14C28N",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 27,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "Vanax",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 12,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "AEB-L (60 Rc)",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 34,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "AEB-L (62 Rc)",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 28,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "AEB-L (64 Rc)",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 12,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "XHP",
+    "hardness_rc": 60.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 13,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "MagnaMax",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 13,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "SG2/VG10/S90V",
+    "hardness_rc": 60.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "S45VN",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "SPY27",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "M398",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "NioMax (upper)",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 22,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "NioMax (lower)",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 17,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "Nitro-V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 21,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "S35VN (62 Rc)",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 10,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "S35VN (64 Rc)",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 9,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "S125V",
+    "hardness_rc": 63,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 6,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "N690/S110V",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "CPM-154",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 4,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "Erasteel MagnaCut",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 17,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "M390/20CV/204P",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 6,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "ZDP-189",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 4,
+    "src": "stainless-toughness-1-15-26.jpg"
+  },
+  {
+    "name": "420HC",
+    "hardness_rc": 57,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 40,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "LC200N",
+    "hardness_rc": 58,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 33,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "19C27",
+    "hardness_rc": 58,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 25,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 35,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "AEB-L",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 17,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "14C28N",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 22,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "MagnaCut",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 18,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "40CP",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 14,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "Elmax",
+    "hardness_rc": 58,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 12,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "Vanax",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 11,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "XHP",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 11,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "S35VN",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 9,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "Niolox",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "1.4116",
+    "hardness_rc": 57,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "S60V",
+    "hardness_rc": 57,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "S30V/154CM",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "SG2/VG10/S90V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 6,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "S45VN",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 6,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "M398",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "SPY27",
+    "hardness_rc": 63,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "S125V",
+    "hardness_rc": 63,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "N690/S110V",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "NioMax",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 17,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "Nitro-V",
+    "hardness_rc": 63,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 22,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "CPM-154",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 4,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "M390/20CV/204P",
+    "hardness_rc": 63,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 3,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "ZDP-189",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 3,
+    "src": "stainless-toughness-10-19-21.jpg"
+  },
+  {
+    "name": "AEB-L (61.1 Rc)",
+    "hardness_rc": 61.1,
+    "catra_tcc_mm": 370,
+    "toughness_ft_lbs": 32,
+    "src": "stainless-toughness-edge-retention2.jpg"
+  },
+  {
+    "name": "AEB-L (64.6 Rc)",
+    "hardness_rc": 64.6,
+    "catra_tcc_mm": 390,
+    "toughness_ft_lbs": 21,
+    "src": "stainless-toughness-edge-retention2.jpg"
+  },
+  {
+    "name": "Z-Tuff",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 46,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "3V",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 38,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "3V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 34,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "A8 Mod",
+    "hardness_rc": 58,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 38,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "A8 Mod",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 26,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "CPM M4",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 17,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "CPM M4",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 11,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "A2",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 21,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "Vanadis 8/Vancron",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 15,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "Vanadis 8/Vancron",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 10,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "PSF27",
+    "hardness_rc": 59,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 10,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "D2",
+    "hardness_rc": 60,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 4,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "D2",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 3,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "Z-Wear/CPM CruWear",
+    "hardness_rc": 61,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 22,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "Z-Wear/CPM CruWear",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 15,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "Caldie",
+    "hardness_rc": 62,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 37,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "CPM-D2",
+    "hardness_rc": 63,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 14,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "CPM-D2",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "M2",
+    "hardness_rc": 64,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "M2",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 5,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "V4E",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 9,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "CPM-T15",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 15,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "CPM-T15",
+    "hardness_rc": 67,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "Rex 45",
+    "hardness_rc": 66,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 6,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "Rex 45",
+    "hardness_rc": 67,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 4,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "10V",
+    "hardness_rc": 66,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "10V",
+    "hardness_rc": 67,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 6,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "Rex 76",
+    "hardness_rc": 67,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 4,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "15V",
+    "hardness_rc": 65,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 3,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "15V",
+    "hardness_rc": 67,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 2,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "Rex 121",
+    "hardness_rc": 68,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 2,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "Maxamet",
+    "hardness_rc": 68,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 4,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "Maxamet",
+    "hardness_rc": 69,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 2,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "Z-Max",
+    "hardness_rc": 68,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 3,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "Z-Max",
+    "hardness_rc": 69,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 2,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "Vanadis 60",
+    "hardness_rc": 69,
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 2,
+    "src": "Vanadis-60-toughness-chart.png"
+  },
+  {
+    "name": "S125V",
+    "hardness_rc": 63,
+    "catra_tcc_mm": 241,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "Maxamet",
+    "hardness_rc": 68,
+    "catra_tcc_mm": 222,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "S90V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 197,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "M390/20CV (high)",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": 180,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "M390/20CV (low)",
+    "hardness_rc": 60.5,
+    "catra_tcc_mm": 169,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "M4",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 168,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "ZDP-189",
+    "hardness_rc": 65,
+    "catra_tcc_mm": 162,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "S30V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 149,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "XHP",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 144,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "Elmax",
+    "hardness_rc": 60.5,
+    "catra_tcc_mm": 142,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "Vanadis 4 Extra",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 132,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "S35VN",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 132,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "3V",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 126,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "D2",
+    "hardness_rc": 61,
+    "catra_tcc_mm": 124,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "154CM",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": 120,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "N690",
+    "hardness_rc": 61.5,
+    "catra_tcc_mm": 118,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "NioMax (high)",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 113,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "NioMax (low)",
+    "hardness_rc": 59,
+    "catra_tcc_mm": 103,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "440C",
+    "hardness_rc": 59,
+    "catra_tcc_mm": 100,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "VG10",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 93,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "AEB-L (high)",
+    "hardness_rc": 62,
+    "catra_tcc_mm": 64,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "AEB-L (low)",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 55,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "O1",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 50,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  },
+  {
+    "name": "52100",
+    "hardness_rc": 60,
+    "catra_tcc_mm": 50,
+    "toughness_ft_lbs": null,
+    "src": "VG10-catra-table.jpg"
+  }
+]
