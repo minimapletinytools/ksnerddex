@@ -1003,26 +1003,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Project normalized (xn, yn, zn) → screen coords
-    // Z-axis goes upper-left at Z_ANG above horizontal
+    // Z-axis goes upper-RIGHT at Z_ANG above horizontal (+x direction)
     _project(xn, yn, zn, L) {
-      const zdx = -zn * L.pw * this.Z_SCALE * Math.cos(this.Z_ANG);
-      const zdy = -zn * L.ph * this.Z_SCALE * Math.sin(this.Z_ANG);
       return {
-        x: L.left + xn * L.pw + zdx,
-        y: L.top  + (1 - yn) * L.ph + zdy,
+        x: L.left + xn * L.pw + zn * L.pw * this.Z_SCALE * Math.cos(this.Z_ANG),
+        y: L.top  + (1 - yn) * L.ph - zn * L.ph * this.Z_SCALE * Math.sin(this.Z_ANG),
       };
     }
 
     _layout() {
       const W = this.canvas.width, H = this.canvas.height;
-      const zOverX = W * this.Z_SCALE * Math.cos(this.Z_ANG);
-      const zOverY = H * this.Z_SCALE * Math.sin(this.Z_ANG);
+      const zs = this.Z_SCALE, ca = Math.cos(this.Z_ANG), sa = Math.sin(this.Z_ANG);
+      // Solve for pw/ph so the max-z corner (xn=1,yn=1,zn=1) stays inside canvas
+      const pw = Math.floor((W - 82) / (1 + zs * ca));
+      const ph = Math.floor((H - 70) / (1 + zs * sa));
       return {
-        left: 62 + zOverX * 0.5,
-        top:  18 + zOverY * 0.5,
-        pw: W - 62 - zOverX * 0.5 - 24,
-        ph: H - 18 - zOverY * 0.5 - 52,
-        W, H,
+        left: 62,
+        top:  18 + Math.round(ph * zs * sa), // shift down so z=1 top row clears edge
+        pw, ph, W, H,
       };
     }
 
@@ -1109,103 +1107,87 @@ document.addEventListener('DOMContentLoaded', () => {
       const N = 5;
       ctx.save();
 
-      // Floor lines along Z at each X tick (going upper-left)
-      ctx.strokeStyle = gc;
-      ctx.lineWidth   = 1;
-      ctx.setLineDash([3, 5]);
-      for (let i = 0; i <= N; i++) {
-        const xn = i / N;
-        const p0 = this._project(xn, 0, 0, L);
-        const p1 = this._project(xn, 0, 1, L);
-        ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
-      }
-      // Floor lines along X at each Z depth
-      for (let i = 0; i <= N; i++) {
-        const zn = i / N;
-        const p0 = this._project(0, 0, zn, L);
-        const p1 = this._project(1, 0, zn, L);
-        ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+      // ── Z-slice XY planes ──────────────────────────────────────────────────
+      // Draw back→front so closer planes paint over far ones.
+      // Each slice gets a full X-Y grid; opacity and color track z-focus.
+      for (let zi = N; zi >= 0; zi--) {
+        const zn = zi / N;
+        const dist = Math.abs(zn - this.zFocus);
+        const hw   = this.FOCUS_W / 2;
+        // t=1 at focus, floor at 0.06 so far planes are ghostly but present
+        const gt = dist <= hw ? 1.0 : Math.max(0.06, 1 - (dist - hw) / 0.5);
+
+        // In-focus slice: visible purple lines. Far slices: dim neutral lines.
+        const inFocus = gt > 0.5;
+        ctx.strokeStyle = inFocus ? zc : gc;
+        ctx.lineWidth   = inFocus ? 0.9 : 0.5;
+        ctx.globalAlpha = gt * (inFocus ? 0.45 : 0.18);
+        ctx.setLineDash(inFocus ? [] : [2, 5]);
+
+        for (let i = 0; i <= N; i++) {
+          // Vertical lines (constant x, varying y)
+          const xn = i / N;
+          const v0 = this._project(xn, 0, zn, L), v1 = this._project(xn, 1, zn, L);
+          ctx.beginPath(); ctx.moveTo(v0.x, v0.y); ctx.lineTo(v1.x, v1.y); ctx.stroke();
+          // Horizontal lines (constant y, varying x)
+          const yn = i / N;
+          const h0 = this._project(0, yn, zn, L), h1 = this._project(1, yn, zn, L);
+          ctx.beginPath(); ctx.moveTo(h0.x, h0.y); ctx.lineTo(h1.x, h1.y); ctx.stroke();
+        }
       }
       ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
 
-      // Vertical gridlines (X)
-      ctx.strokeStyle = gc;
-      for (let i = 0; i <= N; i++) {
-        const xn = i / N;
-        const p0 = this._project(xn, 0, 0, L);
-        const p1 = this._project(xn, 1, 0, L);
+      // ── Box edges along Z (connecting the planes at corners) ──────────────
+      ctx.strokeStyle = gc; ctx.lineWidth = 0.5; ctx.globalAlpha = 0.3;
+      for (const [xn, yn] of [[0,0],[1,0],[0,1],[1,1]]) {
+        const p0 = this._project(xn, yn, 0, L), p1 = this._project(xn, yn, 1, L);
         ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
       }
-      // Horizontal gridlines (Y)
-      for (let i = 0; i <= N; i++) {
-        const yn = i / N;
-        const p0 = this._project(0, yn, 0, L);
-        const p1 = this._project(1, yn, 0, L);
-        ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
-      }
+      ctx.globalAlpha = 1;
 
-      // Main axes
+      // ── Main axes ─────────────────────────────────────────────────────────
       ctx.lineWidth = 1.5;
-      // X
       ctx.strokeStyle = ac;
-      const xa = this._project(0, 0, 0, L), xb = this._project(1, 0, 0, L);
-      ctx.beginPath(); ctx.moveTo(xa.x, xa.y); ctx.lineTo(xb.x, xb.y); ctx.stroke();
-      // Y
-      const ya = this._project(0, 0, 0, L), yb = this._project(0, 1, 0, L);
-      ctx.beginPath(); ctx.moveTo(ya.x, ya.y); ctx.lineTo(yb.x, yb.y); ctx.stroke();
-      // Z axis (purple)
+      const xa = this._project(0,0,0,L), xb = this._project(1,0,0,L);
+      ctx.beginPath(); ctx.moveTo(xa.x,xa.y); ctx.lineTo(xb.x,xb.y); ctx.stroke();
+      const ya = this._project(0,0,0,L), yb = this._project(0,1,0,L);
+      ctx.beginPath(); ctx.moveTo(ya.x,ya.y); ctx.lineTo(yb.x,yb.y); ctx.stroke();
       ctx.strokeStyle = zc;
-      const za = this._project(0, 0, 0, L), zb = this._project(0, 0, 1, L);
-      ctx.beginPath(); ctx.moveTo(za.x, za.y); ctx.lineTo(zb.x, zb.y); ctx.stroke();
+      const za = this._project(0,0,0,L), zb = this._project(0,0,1,L);
+      ctx.beginPath(); ctx.moveTo(za.x,za.y); ctx.lineTo(zb.x,zb.y); ctx.stroke();
 
-      // Tick labels
-      ctx.fillStyle = tc;
+      // ── Tick labels ───────────────────────────────────────────────────────
+      const fmt = v => Math.abs(v) >= 100 ? Math.round(v).toString() : v.toFixed(1);
       ctx.font = '10px Inter, sans-serif';
 
-      const xRange = this.xRange, yRange = this.yRange, zRange = this.zRange;
-      const fmt = (v) => Math.abs(v) >= 100 ? Math.round(v).toString() : (Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(1));
-
-      // X ticks (below X axis)
-      ctx.textAlign = 'center';
+      ctx.fillStyle = tc; ctx.textAlign = 'center';
       for (let i = 0; i <= N; i++) {
-        const xn = i / N;
-        const v  = xRange[0] + xn * (xRange[1] - xRange[0]);
-        const p  = this._project(xn, 0, 0, L);
-        ctx.fillText(fmt(v), p.x, p.y + 15);
+        const xn = i/N, v = this.xRange[0] + xn*(this.xRange[1]-this.xRange[0]);
+        const p = this._project(xn,0,0,L); ctx.fillText(fmt(v), p.x, p.y+15);
       }
-      // Y ticks (left of Y axis)
       ctx.textAlign = 'right';
       for (let i = 0; i <= N; i++) {
-        const yn = i / N;
-        const v  = yRange[0] + yn * (yRange[1] - yRange[0]);
-        const p  = this._project(0, yn, 0, L);
-        ctx.fillText(fmt(v), p.x - 7, p.y + 3);
+        const yn = i/N, v = this.yRange[0] + yn*(this.yRange[1]-this.yRange[0]);
+        const p = this._project(0,yn,0,L); ctx.fillText(fmt(v), p.x-7, p.y+3);
       }
-      // Z ticks (along Z axis)
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#c4b5fd';
+      // Z ticks upper-right of each z tick on the z-axis
+      ctx.fillStyle = '#c4b5fd'; ctx.textAlign = 'left';
       for (let i = 0; i <= N; i++) {
-        const zn = i / N;
-        const v  = zRange[0] + zn * (zRange[1] - zRange[0]);
-        const p  = this._project(0, 0, zn, L);
-        ctx.fillText(fmt(v), p.x + 6, p.y - 4);
+        const zn = i/N, v = this.zRange[0] + zn*(this.zRange[1]-this.zRange[0]);
+        const p = this._project(0,0,zn,L); ctx.fillText(fmt(v), p.x+6, p.y-5);
       }
 
-      // Axis labels
+      // ── Axis labels ───────────────────────────────────────────────────────
       ctx.font = 'bold 11px Inter, sans-serif';
-      // X label
       ctx.fillStyle = tc; ctx.textAlign = 'center';
-      const xm = this._project(0.5, 0, 0, L);
-      ctx.fillText(this.xLabel, xm.x, xm.y + 36);
-      // Y label (rotated)
-      const ym = this._project(0, 0.5, 0, L);
-      ctx.save(); ctx.translate(ym.x - 44, ym.y);
-      ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center';
-      ctx.fillText(this.yLabel, 0, 0); ctx.restore();
-      // Z label
+      const xm = this._project(0.5,0,0,L); ctx.fillText(this.xLabel, xm.x, xm.y+36);
+      const ym = this._project(0,0.5,0,L);
+      ctx.save(); ctx.translate(ym.x-44, ym.y); ctx.rotate(-Math.PI/2);
+      ctx.textAlign = 'center'; ctx.fillText(this.yLabel, 0, 0); ctx.restore();
+      // Z label sits above/right of the midpoint of the z-axis
       ctx.fillStyle = zc; ctx.textAlign = 'left';
-      const zm = this._project(0, 0, 0.55, L);
-      ctx.fillText(this.zLabel, zm.x + 8, zm.y - 8);
+      const zm = this._project(0,0,0.55,L); ctx.fillText(this.zLabel, zm.x+8, zm.y-10);
 
       ctx.restore();
     }
