@@ -903,22 +903,28 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateApp() {
     const filtered = getFilteredSteels();
     if (zAxisEnabled.checked) {
-      // Switch to 3D mode
+      // Show the 3D canvas first so the browser computes its layout dimensions,
+      // then create/update the renderer inside a rAF so _syncSize() reads real px.
       document.getElementById('mainChart').style.display = 'none';
       document.getElementById('chart3d').style.display   = 'block';
-      if (!renderer3d) {
-        renderer3d = new Canvas3D(document.getElementById('chart3d'), {
-          getSteelColor: getSteelColor,
-          getTheme: () => currentTheme,
-          onHover: (name) => { hoveredSteelName = name; renderLegend(getFilteredSteels()); },
-          onSelect: (steel) => { selectedSteelName = steel.name; openSteelDetails(steel.name); },
-        });
-      }
+
+      const xKey   = xAxisSelect.value, yKey = yAxisSelect.value, zKey = zAxisSelect.value;
       const xLabel = xAxisSelect.options[xAxisSelect.selectedIndex].text;
       const yLabel = yAxisSelect.options[yAxisSelect.selectedIndex].text;
       const zLabel = zAxisSelect.options[zAxisSelect.selectedIndex].text;
-      renderer3d.setData(filtered, xAxisSelect.value, yAxisSelect.value, zAxisSelect.value, xLabel, yLabel, zLabel);
-      updateZFocusReadout();
+
+      requestAnimationFrame(() => {
+        if (!renderer3d) {
+          renderer3d = new Canvas3D(document.getElementById('chart3d'), {
+            getSteelColor: getSteelColor,
+            getTheme: () => currentTheme,
+            onHover: (name) => { hoveredSteelName = name; renderLegend(getFilteredSteels()); },
+            onSelect: (steel) => { selectedSteelName = steel.name; openSteelDetails(steel.name); },
+          });
+        }
+        renderer3d.setData(filtered, xKey, yKey, zKey, xLabel, yLabel, zLabel);
+        updateZFocusReadout();
+      });
     } else {
       // Restore 2D mode
       document.getElementById('mainChart').style.display = 'block';
@@ -977,9 +983,6 @@ document.addEventListener('DOMContentLoaded', () => {
       this.zRange = [Math.min(...zs), Math.max(...zs)];
       this.data = pts;
       this._syncSize();
-      // Re-sync after first paint in case canvas was display:none during the
-      // initial layout pass (dimensions would read as 0 before paint)
-      requestAnimationFrame(() => { this._syncSize(); this.render(); });
       this.render();
     }
 
