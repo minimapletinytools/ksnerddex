@@ -346,11 +346,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 return [
                   `Type: ${p.type}`,
                   `Hardness: ${p.hardness} HRC`,
-                  `Toughness: ${p.toughness} / 10`,
-                  `Edge Retention: ${p.edge_retention} / 12`,
-                  `Corrosion Resistance: ${p.corrosion} / 10`,
+                  ...(p.toughness != null ? [`Toughness: ${p.toughness} / 10`] : []),
+                  ...(p.edge_retention != null ? [`Edge Retention: ${p.edge_retention} / 12`] : []),
+                  ...(p.toughness != null ? [`Corrosion Resistance: ${p.corrosion} / 10`] : []),
                   ...(p.catra_tcc_mm != null ? [`CATRA TCC: ${p.catra_tcc_mm} mm`] : []),
-                  ...(p.toughness_ft_lbs != null ? [`Toughness: ${p.toughness_ft_lbs} ft-lbs`] : []),
+                  ...(p.toughness_ft_lbs != null ? [`Charpy: ${p.toughness_ft_lbs} ft-lbs`] : []),
                   `Price: ${p.price}`
                 ];
               }
@@ -542,8 +542,8 @@ document.addEventListener('DOMContentLoaded', () => {
           rawX: rawX, // Store original coordinates for Tooltips and Details
           rawY: rawY,
           hardness: v.hardness,
-          toughness: v.toughness,
-          edge_retention: v.edge_retention,
+          toughness: v.toughness ?? null,
+          edge_retention: v.edge_retention ?? null,
           corrosion: steel.corrosion,
           catra_tcc_mm: v.catra_tcc_mm ?? null,
           toughness_ft_lbs: v.toughness_ft_lbs ?? null,
@@ -820,16 +820,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const rawTccCard = document.getElementById('rawTccCard');
     const rawFtLbsCard = document.getElementById('rawFtLbsCard');
     const rawCorrCard = document.getElementById('rawCorrCard');
-    const hasTcc = defVariant.catra_tcc_mm != null;
-    const hasFtLbs = defVariant.toughness_ft_lbs != null;
+    // Find the best test-data variant for display: closest HRC to default
+    const testVariants = steel.variants.filter(v => !v.is_default && (v.catra_tcc_mm != null || v.toughness_ft_lbs != null));
+    const bestTest = testVariants.sort((a, b) => Math.abs(a.hardness - defVariant.hardness) - Math.abs(b.hardness - defVariant.hardness))[0];
+    const bestTcc  = testVariants.filter(v => v.catra_tcc_mm != null).sort((a, b) => Math.abs(a.hardness - defVariant.hardness) - Math.abs(b.hardness - defVariant.hardness))[0];
+    const bestFtlb = testVariants.filter(v => v.toughness_ft_lbs != null).sort((a, b) => Math.abs(a.hardness - defVariant.hardness) - Math.abs(b.hardness - defVariant.hardness))[0];
+
+    const hasTcc  = bestTcc  != null;
+    const hasFtLbs = bestFtlb != null;
     const hasCorr = steel.corrosion_raw;
     rawSection.style.display = (hasTcc || hasFtLbs || hasCorr) ? '' : 'none';
-    rawTccCard.style.display = hasTcc ? '' : 'none';
+    rawTccCard.style.display  = hasTcc   ? '' : 'none';
     rawFtLbsCard.style.display = hasFtLbs ? '' : 'none';
-    rawCorrCard.style.display = hasCorr ? '' : 'none';
-    if (hasTcc) document.getElementById('rawTccVal').textContent = defVariant.catra_tcc_mm;
-    if (hasFtLbs) document.getElementById('rawFtLbsVal').textContent = defVariant.toughness_ft_lbs;
-    if (hasCorr) document.getElementById('rawCorrVal').textContent = steel.corrosion_raw;
+    rawCorrCard.style.display  = hasCorr  ? '' : 'none';
+    if (hasTcc)   { document.getElementById('rawTccVal').textContent   = `${bestTcc.catra_tcc_mm} (${bestTcc.hardness} HRC)`; }
+    if (hasFtLbs) { document.getElementById('rawFtLbsVal').textContent = `${bestFtlb.toughness_ft_lbs} (${bestFtlb.hardness} HRC)`; }
+    if (hasCorr)  { document.getElementById('rawCorrVal').textContent  = steel.corrosion_raw; }
 
     compositionContainer.innerHTML = '';
     const comp = steel.composition || {};
@@ -867,12 +873,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (v.is_default) {
         tr.className = 'active-variant';
       }
-      const tccCell = v.catra_tcc_mm != null ? `${v.catra_tcc_mm} mm` : '—';
+      const tccCell  = v.catra_tcc_mm      != null ? `${v.catra_tcc_mm} mm`      : '—';
       const ftlbCell = v.toughness_ft_lbs != null ? `${v.toughness_ft_lbs} ft-lbs` : '—';
+      const tCell    = v.toughness        != null ? `${v.toughness} / 10`           : '—';
+      const eCell    = v.edge_retention   != null ? `${v.edge_retention} / 12`      : '—';
       tr.innerHTML = `
         <td>${v.hardness} HRC ${v.is_default ? '(Default)' : ''}</td>
-        <td>${v.toughness} / 10</td>
-        <td>${v.edge_retention} / 12</td>
+        <td>${tCell}</td>
+        <td>${eCell}</td>
         <td>${tccCell}</td>
         <td>${ftlbCell}</td>
       `;

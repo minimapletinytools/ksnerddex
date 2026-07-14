@@ -80,30 +80,6 @@ def median(values):
     mid = len(s) // 2
     return s[mid] if len(s) % 2 else (s[mid - 1] + s[mid]) / 2
 
-def lookup_for_variant(steel_name, variant_hrc, all_variant_hrcs=None):
-    """
-    Return (catra_tcc_mm, toughness_ft_lbs) for the given steel at the given
-    hardness, or (None, None) if no sufficiently close match exists.
-
-    Takes the MEDIAN of all readings within the tolerance window so that a
-    single vision-extraction misread doesn't dominate the result.
-
-    Tolerance: ±2.0 HRC for single-variant steels, ±1.2 for multi-variant.
-    """
-    candidates = [p for p in per_hrc_points if _name_matches(steel_name, p['name'])]
-    if not candidates:
-        return None, None
-
-    single_variant = (all_variant_hrcs is None or len(all_variant_hrcs) <= 1)
-    tolerance = 2.0 if single_variant else 1.2
-
-    in_window = [p for p in candidates if abs(p['hardness_rc'] - variant_hrc) <= tolerance]
-    if not in_window:
-        return None, None
-
-    tcc  = median([p.get('catra_tcc_mm')  for p in in_window])
-    ftlb = median([p.get('toughness_ft_lbs') for p in in_window])
-    return tcc, ftlb
 
 # Metallurgical specifications and typical/tested hardness values from Knife Steel Nerds articles
 # Larrin Thomas targets 61 HRC (Rc) for the standard baseline of most steels in his tests.
@@ -572,42 +548,56 @@ with open(csv_path, "r", encoding="utf-8") as f:
             "composition": meta["comp"],
             "variants": []
         }
-        
-        # Collect all hardness levels so lookup can calibrate tolerance
-        all_hrcs = [meta["hrc"]] + [v["hardness"] for v in meta.get("variants", [])]
 
-        # Add the baseline/default variant matching the KSN master ratings table
+        # --- Rating variants (from KSN master table + STEEL_METADATA multi-hardness) ---
+        # These carry the 1-12 toughness/edge_retention/corrosion ratings.
+        # They do NOT carry TCC/ft-lbs — those live on separate test-data variants.
         default_hrc = meta["hrc"]
-        tcc_d, ftlb_d = lookup_for_variant(name, default_hrc, all_hrcs)
-        default_variant = {
+        steel_entry["variants"].append({
             "hardness": default_hrc,
             "toughness": toughness,
             "edge_retention": edge,
             "is_default": True,
-        }
-        if tcc_d is not None:
-            default_variant["catra_tcc_mm"] = tcc_d
-        if ftlb_d is not None:
-            default_variant["toughness_ft_lbs"] = ftlb_d
-        steel_entry["variants"].append(default_variant)
+        })
+        for var in meta.get("variants", []):
+            steel_entry["variants"].append({
+                "hardness": var["hardness"],
+                "toughness": var["toughness"],
+                "edge_retention": var["edge_retention"],
+                "is_default": False,
+            })
 
-        # Add extra variants (multi-hardness) if defined
-        if "variants" in meta:
-            for var in meta["variants"]:
-                tcc_v, ftlb_v = lookup_for_variant(name, var["hardness"], all_hrcs)
-                v_entry = {
-                    "hardness": var["hardness"],
-                    "toughness": var["toughness"],
-                    "edge_retention": var["edge_retention"],
-                    "is_default": False,
-                }
-                if tcc_v is not None:
-                    v_entry["catra_tcc_mm"] = tcc_v
-                if ftlb_v is not None:
-                    v_entry["toughness_ft_lbs"] = ftlb_v
-                steel_entry["variants"].append(v_entry)
+        # --- Test-data variants (from vision-extracted per_hardness_data.json) ---
+        # These carry TCC/ft-lbs at the EXACT tested HRC, no ratings.
+        # Group nearby readings (within 0.4 HRC) from different images of the same
+        # test into a single variant; use median to reduce misread noise.
+        raw_candidates = [p for p in per_hrc_points if _name_matches(name, p['name'])]
+        # Cluster into groups of similar HRC (same test point read from multiple images)
+        raw_candidates.sort(key=lambda p: p['hardness_rc'])
+        clusters = []
+        for p in raw_candidates:
+            if clusters and abs(p['hardness_rc'] - clusters[-1][0]['hardness_rc']) <= 0.4:
+                clusters[-1].append(p)
+            else:
+                clusters.append([p])
+        for cluster in clusters:
+            tcc_vals  = [p['catra_tcc_mm']     for p in cluster if p.get('catra_tcc_mm')     is not None]
+            ftlb_vals = [p['toughness_ft_lbs'] for p in cluster if p.get('toughness_ft_lbs') is not None]
+            if not tcc_vals and not ftlb_vals:
+                continue
+            # Use the median HRC across the cluster as the variant's hardness
+            hrc_median = median([p['hardness_rc'] for p in cluster])
+            v = {
+                "hardness": round(hrc_median, 1),
+                "is_default": False,
+            }
+            if tcc_vals:
+                v["catra_tcc_mm"] = median(tcc_vals)
+            if ftlb_vals:
+                v["toughness_ft_lbs"] = median(ftlb_vals)
+            steel_entry["variants"].append(v)
 
-        # Sort variants by hardness
+        # Sort all variants by hardness
         steel_entry["variants"].sort(key=lambda x: x["hardness"])
         output_data.append(steel_entry)
 
