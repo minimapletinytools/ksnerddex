@@ -977,6 +977,9 @@ document.addEventListener('DOMContentLoaded', () => {
       this.zRange = [Math.min(...zs), Math.max(...zs)];
       this.data = pts;
       this._syncSize();
+      // Re-sync after first paint in case canvas was display:none during the
+      // initial layout pass (dimensions would read as 0 before paint)
+      requestAnimationFrame(() => { this._syncSize(); this.render(); });
       this.render();
     }
 
