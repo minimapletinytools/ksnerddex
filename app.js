@@ -1128,8 +1128,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const h0 = this._project(0, yn, fz, L), h1 = this._project(1, yn, fz, L);
         ctx.beginPath(); ctx.moveTo(h0.x, h0.y); ctx.lineTo(h1.x, h1.y); ctx.stroke();
       }
-      ctx.globalAlpha = 1;
-      ctx.globalAlpha = 1;
+      // ── Connector lines: each X/Y tick at z=0 → same position on focus plane
+      ctx.strokeStyle = zc; ctx.lineWidth = 0.7; ctx.globalAlpha = 0.28;
+      ctx.setLineDash([3, 4]);
+      for (let i = 0; i <= N; i++) {
+        // X ticks along bottom edge
+        const xn = i / N;
+        const ax = this._project(xn, 0, 0, L), bx = this._project(xn, 0, fz, L);
+        ctx.beginPath(); ctx.moveTo(ax.x, ax.y); ctx.lineTo(bx.x, bx.y); ctx.stroke();
+        // Y ticks along left edge
+        const yn = i / N;
+        const ay = this._project(0, yn, 0, L), by = this._project(0, yn, fz, L);
+        ctx.beginPath(); ctx.moveTo(ay.x, ay.y); ctx.lineTo(by.x, by.y); ctx.stroke();
+      }
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
 
       // ── Box edges along Z (connecting the planes at corners) ──────────────
       ctx.strokeStyle = gc; ctx.lineWidth = 0.5; ctx.globalAlpha = 0.3;
@@ -1166,7 +1178,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.fillStyle = '#c4b5fd'; ctx.textAlign = 'left';
       for (let i = 0; i <= N; i++) {
         const zn = i/N, v = this.zRange[0] + zn*(this.zRange[1]-this.zRange[0]);
-        const p = this._project(0,0,zn,L); ctx.fillText(fmt(v), p.x+6, p.y-5);
+        const p = this._project(0,0,zn,L); ctx.fillText(fmt(v), p.x+6, p.y+10);
       }
 
       // ── Axis labels ───────────────────────────────────────────────────────
@@ -1184,18 +1196,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     _drawFocusBand(ctx, L, zc) {
-      const lo = Math.max(0, this.zFocus - this.FOCUS_W / 2);
-      const hi = Math.min(1, this.zFocus + this.FOCUS_W / 2);
-      const p0 = this._project(0, 0, lo, L);
-      const p1 = this._project(0, 0, hi, L);
+      const p = this._project(0, 0, this.zFocus, L);
       ctx.save();
+      // Glow ring
       ctx.beginPath();
-      ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y);
+      ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
       ctx.strokeStyle = '#c4b5fd';
-      ctx.lineWidth   = 5;
-      ctx.lineCap     = 'round';
-      ctx.globalAlpha = 0.85;
+      ctx.lineWidth   = 1.5;
+      ctx.globalAlpha = 0.35;
       ctx.stroke();
+      // Filled dot
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+      ctx.fillStyle   = '#c4b5fd';
+      ctx.globalAlpha = 0.95;
+      ctx.fill();
       ctx.restore();
     }
 
