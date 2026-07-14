@@ -958,7 +958,7 @@ document.addEventListener('DOMContentLoaded', () => {
       this.Z_SCALE = 0.38; // bigger = more visible depth separation between layers
       this._hits = [];
       this._raf = null;
-      this._resizeObs = new ResizeObserver(() => this._syncSize());
+      this._resizeObs = new ResizeObserver(() => { this._syncSize(); if (this.data.length) this.render(); });
       this._resizeObs.observe(canvas.parentElement);
       canvas.addEventListener('mousemove', e => this._onMouseMove(e));
       canvas.addEventListener('mouseleave', () => { this._hover(null); });
