@@ -15,7 +15,9 @@ if not os.path.exists(csv_path):
 
 # --- Load per-(steel, hardness) data points from vision extraction ---
 # Each point: {name, hardness_rc, catra_tcc_mm, toughness_ft_lbs, src}
-per_hrc_path = os.path.join(BASE, "ksn_images", "per_hardness_data.json")
+per_hrc_path = os.path.join(BASE, "per_hardness_data.json")
+if not os.path.exists(per_hrc_path):
+    per_hrc_path = os.path.join(BASE, "ksn_images", "per_hardness_data.json")
 per_hrc_points = []
 if os.path.exists(per_hrc_path):
     with open(per_hrc_path, encoding="utf-8") as f:
