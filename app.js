@@ -510,11 +510,12 @@ document.addEventListener('DOMContentLoaded', () => {
         plottedVariants = steel.variants;
       }
 
-      // Map raw points
-      const points = plottedVariants.map(v => {
+      // Map raw points — skip variants that have no value for the selected axes
+      const points = plottedVariants.flatMap(v => {
         const rawX = getValue(steel, v, xKey);
         const rawY = getValue(steel, v, yKey);
-        
+        if (rawX == null || rawY == null) return [];
+
         // Jitter Offset Logic for Overlapping Points
         const key = `${rawX.toFixed(2)},${rawY.toFixed(2)}`;
         let finalX = rawX;
@@ -910,7 +911,7 @@ document.addEventListener('DOMContentLoaded', () => {
           getSteelColor: getSteelColor,
           getTheme: () => currentTheme,
           onHover: (name) => { hoveredSteelName = name; renderLegend(getFilteredSteels()); },
-          onSelect: (steel) => { selectedSteelName = steel.name; showSteelDetails(steel); },
+          onSelect: (steel) => { selectedSteelName = steel.name; openSteelDetails(steel.name); },
         });
       }
       const xLabel = xAxisSelect.options[xAxisSelect.selectedIndex].text;
