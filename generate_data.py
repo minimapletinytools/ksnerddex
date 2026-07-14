@@ -66,6 +66,11 @@ def _name_matches(a, b):
         part = part.strip()
         if len(part) >= 3 and _normalize(part) == na:
             return True
+    # Handle manufacturer/origin prefixes: "Erasteel MagnaCut" matches "MagnaCut",
+    # "CPM S30V" matches "S30V", etc. — if one name fully contains the other.
+    if len(na) >= 4 and len(nb) >= 4:
+        if na in nb or nb in na:
+            return True
     return False
 
 def median(values):

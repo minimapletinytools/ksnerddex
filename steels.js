@@ -23,6 +23,7 @@ const STEEL_DATA = [
         "toughness": 4.5,
         "edge_retention": 2.5,
         "is_default": true,
+        "catra_tcc_mm": 415,
         "toughness_ft_lbs": 8
       }
     ]
@@ -219,7 +220,8 @@ const STEEL_DATA = [
         "hardness": 58.0,
         "toughness": 8.0,
         "edge_retention": 1.5,
-        "is_default": true
+        "is_default": true,
+        "toughness_ft_lbs": 28
       }
     ]
   },
@@ -400,7 +402,8 @@ const STEEL_DATA = [
         "hardness": 57.0,
         "toughness": 9.0,
         "edge_retention": 2.5,
-        "is_default": true
+        "is_default": true,
+        "toughness_ft_lbs": 40.5
       }
     ]
   },
@@ -522,15 +525,16 @@ const STEEL_DATA = [
         "toughness": 9.0,
         "edge_retention": 3.0,
         "is_default": true,
-        "toughness_ft_lbs": 36.25
+        "catra_tcc_mm": 370,
+        "toughness_ft_lbs": 34.0
       },
       {
         "hardness": 62.0,
         "toughness": 7.5,
         "edge_retention": 3.5,
         "is_default": false,
-        "catra_tcc_mm": 375,
-        "toughness_ft_lbs": 23
+        "catra_tcc_mm": 372.5,
+        "toughness_ft_lbs": 24.5
       }
     ]
   },
@@ -751,7 +755,8 @@ const STEEL_DATA = [
         "hardness": 60.0,
         "toughness": 7.5,
         "edge_retention": 2.5,
-        "is_default": true
+        "is_default": true,
+        "catra_tcc_mm": 287.5
       }
     ]
   },
@@ -892,7 +897,7 @@ const STEEL_DATA = [
         "edge_retention": 3.0,
         "is_default": true,
         "catra_tcc_mm": 385,
-        "toughness_ft_lbs": 33
+        "toughness_ft_lbs": 32
       }
     ]
   },
@@ -1007,7 +1012,8 @@ const STEEL_DATA = [
         "toughness": 5.5,
         "edge_retention": 5.5,
         "is_default": false,
-        "catra_tcc_mm": 565.0
+        "catra_tcc_mm": 565.0,
+        "toughness_ft_lbs": 17
       }
     ]
   },
@@ -1276,7 +1282,7 @@ const STEEL_DATA = [
         "edge_retention": 5.0,
         "is_default": true,
         "catra_tcc_mm": 505.0,
-        "toughness_ft_lbs": 9.0
+        "toughness_ft_lbs": 9
       }
     ]
   },
@@ -1301,7 +1307,7 @@ const STEEL_DATA = [
         "edge_retention": 5.5,
         "is_default": true,
         "catra_tcc_mm": 565.0,
-        "toughness_ft_lbs": 7
+        "toughness_ft_lbs": 6.35
       }
     ]
   },
@@ -1486,7 +1492,9 @@ const STEEL_DATA = [
         "hardness": 60.0,
         "toughness": 4.0,
         "edge_retention": 4.5,
-        "is_default": true
+        "is_default": true,
+        "catra_tcc_mm": 457.5,
+        "toughness_ft_lbs": 5.5
       }
     ]
   },
