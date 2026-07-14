@@ -43,6 +43,22 @@
               <option value="corrosion">Corrosion Resistance (0-10)</option>
             </select>
           </div>
+          <!-- Z-Axis (3D) toggle -->
+          <div class="axis-group axis-group--divider">
+            <label class="z-axis-toggle-label" for="zAxisEnabled" title="Enable a third axis projected into the screen">
+              <input type="checkbox" id="zAxisEnabled">
+              <span class="z-axis-toggle-text">3D Z-Axis</span>
+            </label>
+          </div>
+          <div class="axis-group" id="zAxisGroup" style="display:none">
+            <label for="zAxisSelect">Z-Axis:</label>
+            <select id="zAxisSelect">
+              <option value="hardness">Hardness (HRC)</option>
+              <option value="edge_retention">Edge Retention (1-12)</option>
+              <option value="toughness">Toughness (1-10)</option>
+              <option value="corrosion" selected>Corrosion Resistance (0-10)</option>
+            </select>
+          </div>
         </div>
 
         <!-- Light/Dark Mode Switch -->
@@ -142,6 +158,13 @@
         </div>
         <div class="chart-wrapper">
           <canvas id="mainChart"></canvas>
+          <canvas id="chart3d" style="display:none"></canvas>
+        </div>
+        <!-- Z-Focus slider (shown when 3D is active) -->
+        <div id="zFocusBar" class="z-focus-bar" style="display:none">
+          <span class="z-focus-label">Z Focus</span>
+          <input type="range" id="zFocusSlider" class="z-focus-slider" min="0" max="1000" value="500">
+          <span id="zFocusReadout" class="z-focus-readout">—</span>
         </div>
       </main>
 
