@@ -494,8 +494,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (key === 'toughness') return variant.toughness;
       if (key === 'edge_retention') return variant.edge_retention;
       if (key === 'corrosion') return steel.corrosion;
-      if (key === 'catra_tcc_mm') return steel.catra_tcc_mm ?? null;
-      if (key === 'toughness_ft_lbs') return steel.toughness_ft_lbs ?? null;
+      if (key === 'catra_tcc_mm') return variant.catra_tcc_mm ?? null;
+      if (key === 'toughness_ft_lbs') return variant.toughness_ft_lbs ?? null;
       return 0;
     };
 
@@ -545,8 +545,8 @@ document.addEventListener('DOMContentLoaded', () => {
           toughness: v.toughness,
           edge_retention: v.edge_retention,
           corrosion: steel.corrosion,
-          catra_tcc_mm: steel.catra_tcc_mm ?? null,
-          toughness_ft_lbs: steel.toughness_ft_lbs ?? null,
+          catra_tcc_mm: v.catra_tcc_mm ?? null,
+          toughness_ft_lbs: v.toughness_ft_lbs ?? null,
           price: steel.price,
           type: steel.type
         };
@@ -820,15 +820,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const rawTccCard = document.getElementById('rawTccCard');
     const rawFtLbsCard = document.getElementById('rawFtLbsCard');
     const rawCorrCard = document.getElementById('rawCorrCard');
-    const hasTcc = steel.catra_tcc_mm != null;
-    const hasFtLbs = steel.toughness_ft_lbs != null;
+    const hasTcc = defVariant.catra_tcc_mm != null;
+    const hasFtLbs = defVariant.toughness_ft_lbs != null;
     const hasCorr = steel.corrosion_raw;
     rawSection.style.display = (hasTcc || hasFtLbs || hasCorr) ? '' : 'none';
     rawTccCard.style.display = hasTcc ? '' : 'none';
     rawFtLbsCard.style.display = hasFtLbs ? '' : 'none';
     rawCorrCard.style.display = hasCorr ? '' : 'none';
-    if (hasTcc) document.getElementById('rawTccVal').textContent = steel.catra_tcc_mm;
-    if (hasFtLbs) document.getElementById('rawFtLbsVal').textContent = steel.toughness_ft_lbs;
+    if (hasTcc) document.getElementById('rawTccVal').textContent = defVariant.catra_tcc_mm;
+    if (hasFtLbs) document.getElementById('rawFtLbsVal').textContent = defVariant.toughness_ft_lbs;
     if (hasCorr) document.getElementById('rawCorrVal').textContent = steel.corrosion_raw;
 
     compositionContainer.innerHTML = '';
@@ -867,10 +867,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (v.is_default) {
         tr.className = 'active-variant';
       }
+      const tccCell = v.catra_tcc_mm != null ? `${v.catra_tcc_mm} mm` : '—';
+      const ftlbCell = v.toughness_ft_lbs != null ? `${v.toughness_ft_lbs} ft-lbs` : '—';
       tr.innerHTML = `
         <td>${v.hardness} HRC ${v.is_default ? '(Default)' : ''}</td>
         <td>${v.toughness} / 10</td>
         <td>${v.edge_retention} / 12</td>
+        <td>${tccCell}</td>
+        <td>${ftlbCell}</td>
       `;
       variantsTableBody.appendChild(tr);
     });

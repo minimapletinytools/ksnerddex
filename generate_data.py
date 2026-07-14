@@ -13,43 +13,82 @@ if not os.path.exists(csv_path):
     print(f"Error: {csv_path} not found. Run fetch_google_sheet.py first.")
     exit(1)
 
-# --- Load enriched data (CATRA TCC, ft-lbs) from vision-extracted CSV ---
-enriched = {}
-if os.path.exists(enriched_csv_path):
-    with open(enriched_csv_path, encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            name = row["name"].strip()
-            enriched[name] = row
-    print(f"Loaded {len(enriched)} enriched steel entries")
+# --- Load per-(steel, hardness) data points from vision extraction ---
+# Each point: {name, hardness_rc, catra_tcc_mm, toughness_ft_lbs, src}
+per_hrc_path = os.path.join(BASE, "ksn_images", "per_hardness_data.json")
+per_hrc_points = []
+if os.path.exists(per_hrc_path):
+    with open(per_hrc_path, encoding="utf-8") as f:
+        raw_points = json.load(f)
+
+    # Some older CATRA tables use a RELATIVE scale (440C = 100 baseline), not absolute mm.
+    # These produce TCC values of 55-200 that cannot be compared to the 2022/2024
+    # absolute-mm charts (where even a low-retention steel is 300+ mm).
+    # Exclude them by source filename to avoid mixing units.
+    RELATIVE_SCALE_SOURCES = {
+        "A2-catra-table.jpg",
+        "AEB-L-edge-retention-table.jpg",
+        # VG10-catra-table and S45VN-comparison tables appear to have mixed scales too;
+        # exclude their TCC values — they still contribute ft-lbs data where applicable
+        "VG10-catra-table.jpg",
+    }
+
+    for p in raw_points:
+        src_basename = p.get("src", "").split("/")[-1]
+        if src_basename in RELATIVE_SCALE_SOURCES and p.get("catra_tcc_mm") is not None:
+            p = dict(p)       # don't mutate the original
+            p["catra_tcc_mm"] = None
+        per_hrc_points.append(p)
+
+    with_tcc = sum(1 for p in per_hrc_points if p.get("catra_tcc_mm"))
+    with_ftlb = sum(1 for p in per_hrc_points if p.get("toughness_ft_lbs"))
+    print(f"Loaded {len(per_hrc_points)} per-hardness data points ({with_tcc} with TCC, {with_ftlb} with ft-lbs)")
 
 def _normalize(s):
-    """Lowercase, remove spaces/dashes/slashes for fuzzy matching."""
-    return re.sub(r'[\s\-/_]', '', s.lower())
+    """Lowercase, strip spaces/dashes/slashes/parentheses for fuzzy matching."""
+    return re.sub(r'[\s\-_/()?]', '', s.lower())
 
-def lookup_enriched(steel_name):
-    """Find the best matching row in enriched data for a given steel name."""
-    # Direct hit
-    if steel_name in enriched:
-        return enriched[steel_name]
-    # Normalized match
-    norm = _normalize(steel_name)
-    for k, v in enriched.items():
-        if _normalize(k) == norm:
-            return v
-    # Partial match (e.g. "M390/20CV/204P" matches "M390" or "20CV")
-    parts = re.split(r'[/\s]+', steel_name)
-    for part in parts:
-        if len(part) >= 3:
-            for k, v in enriched.items():
-                if _normalize(part) in _normalize(k) or _normalize(k) in _normalize(part):
-                    return v
-    return None
+def _name_matches(a, b):
+    """True if two steel names refer to the same steel."""
+    na, nb = _normalize(a), _normalize(b)
+    if na == nb:
+        return True
+    # Handle slash-separated aliases: "M390/20CV/204P" matches "M390" or "20CV"
+    for part in re.split(r'[/,]', a):
+        part = part.strip()
+        if len(part) >= 3 and _normalize(part) == nb:
+            return True
+    for part in re.split(r'[/,]', b):
+        part = part.strip()
+        if len(part) >= 3 and _normalize(part) == na:
+            return True
+    return False
 
-def safe_float(val):
-    try:
-        return float(val) if val and val.strip() else None
-    except (ValueError, AttributeError):
-        return None
+def lookup_for_variant(steel_name, variant_hrc, all_variant_hrcs=None):
+    """
+    Return (catra_tcc_mm, toughness_ft_lbs) for the given steel at the given
+    hardness, or (None, None) if no sufficiently close match exists.
+
+    Tolerance rules:
+    - If the steel has only one variant, use a generous 2.0 HRC window
+      (the single test point is the best we have regardless of exact HRC).
+    - If the steel has multiple variants, use a tighter 1.2 HRC window so
+      we don't accidentally assign a 58-HRC test result to a 62-HRC variant.
+    """
+    candidates = [p for p in per_hrc_points if _name_matches(steel_name, p['name'])]
+    if not candidates:
+        return None, None
+
+    single_variant = (all_variant_hrcs is None or len(all_variant_hrcs) <= 1)
+    tolerance = 2.0 if single_variant else 1.2
+
+    candidates.sort(key=lambda p: abs(p['hardness_rc'] - variant_hrc))
+    best = candidates[0]
+
+    if abs(best['hardness_rc'] - variant_hrc) > tolerance:
+        return None, None
+
+    return best.get('catra_tcc_mm'), best.get('toughness_ft_lbs')
 
 # Metallurgical specifications and typical/tested hardness values from Knife Steel Nerds articles
 # Larrin Thomas targets 61 HRC (Rc) for the standard baseline of most steels in his tests.
@@ -509,12 +548,6 @@ with open(csv_path, "r", encoding="utf-8") as f:
                     "comp": {"C": 1.0}
                 }
                 
-        # Look up enriched raw data
-        enr = lookup_enriched(name)
-        catra_tcc = safe_float(enr.get("catra_tcc_mm")) if enr else None
-        toughness_ft_lbs = safe_float(enr.get("toughness_ft_lbs")) if enr else None
-        corrosion_raw = (enr.get("corrosion_rating_raw") or "").strip() if enr else ""
-
         steel_entry = {
             "name": name,
             "type": steel_type,
@@ -522,31 +555,43 @@ with open(csv_path, "r", encoding="utf-8") as f:
             "price": meta["price"],
             "description": meta["desc"],
             "composition": meta["comp"],
-            "catra_tcc_mm": catra_tcc,
-            "toughness_ft_lbs": toughness_ft_lbs,
-            "corrosion_raw": corrosion_raw if corrosion_raw else None,
             "variants": []
         }
         
+        # Collect all hardness levels so lookup can calibrate tolerance
+        all_hrcs = [meta["hrc"]] + [v["hardness"] for v in meta.get("variants", [])]
+
         # Add the baseline/default variant matching the KSN master ratings table
         default_hrc = meta["hrc"]
-        steel_entry["variants"].append({
+        tcc_d, ftlb_d = lookup_for_variant(name, default_hrc, all_hrcs)
+        default_variant = {
             "hardness": default_hrc,
             "toughness": toughness,
             "edge_retention": edge,
-            "is_default": True
-        })
-        
+            "is_default": True,
+        }
+        if tcc_d is not None:
+            default_variant["catra_tcc_mm"] = tcc_d
+        if ftlb_d is not None:
+            default_variant["toughness_ft_lbs"] = ftlb_d
+        steel_entry["variants"].append(default_variant)
+
         # Add extra variants (multi-hardness) if defined
         if "variants" in meta:
             for var in meta["variants"]:
-                steel_entry["variants"].append({
+                tcc_v, ftlb_v = lookup_for_variant(name, var["hardness"], all_hrcs)
+                v_entry = {
                     "hardness": var["hardness"],
                     "toughness": var["toughness"],
                     "edge_retention": var["edge_retention"],
-                    "is_default": False
-                })
-                
+                    "is_default": False,
+                }
+                if tcc_v is not None:
+                    v_entry["catra_tcc_mm"] = tcc_v
+                if ftlb_v is not None:
+                    v_entry["toughness_ft_lbs"] = ftlb_v
+                steel_entry["variants"].append(v_entry)
+
         # Sort variants by hardness
         steel_entry["variants"].sort(key=lambda x: x["hardness"])
         output_data.append(steel_entry)
