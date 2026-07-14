@@ -17,6 +17,9 @@ const STEEL_DATA = [
       "Mn": 0.35,
       "Si": 0.25
     },
+    "catra_tcc_mm": 330.0,
+    "toughness_ft_lbs": null,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 61.0,
@@ -40,6 +43,9 @@ const STEEL_DATA = [
       "Mn": 0.3,
       "Si": 0.25
     },
+    "catra_tcc_mm": 345.0,
+    "toughness_ft_lbs": null,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 61.0,
@@ -63,6 +69,9 @@ const STEEL_DATA = [
       "Mn": 0.3,
       "Si": 0.25
     },
+    "catra_tcc_mm": 355.0,
+    "toughness_ft_lbs": 2.5,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 63.0,
@@ -86,6 +95,9 @@ const STEEL_DATA = [
       "Mn": 1.0,
       "Si": 1.0
     },
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 7.5,
+    "corrosion_raw": "8",
     "variants": [
       {
         "hardness": 56.0,
@@ -106,6 +118,9 @@ const STEEL_DATA = [
       "Mn": 0.4,
       "Si": 0.2
     },
+    "catra_tcc_mm": 305.0,
+    "toughness_ft_lbs": 10.0,
+    "corrosion_raw": "Acetic: 0.3, Aqua-Regia: 0.3, Pitting: 0.3",
     "variants": [
       {
         "hardness": 58.0,
@@ -127,6 +142,9 @@ const STEEL_DATA = [
       "Mn": 0.85,
       "Si": 0.2
     },
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 45.0,
+    "corrosion_raw": "Acetic: 0.8, Aqua-Regia: 0.8, Pitting: 0.8",
     "variants": [
       {
         "hardness": 56.0,
@@ -149,6 +167,9 @@ const STEEL_DATA = [
       "Mn": 0.4,
       "Si": 0.25
     },
+    "catra_tcc_mm": 265.0,
+    "toughness_ft_lbs": 51.0,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 60.0,
@@ -170,6 +191,9 @@ const STEEL_DATA = [
       "Mn": 0.35,
       "Si": 0.25
     },
+    "catra_tcc_mm": 405.0,
+    "toughness_ft_lbs": 35.0,
+    "corrosion_raw": "Acetic: 1.1, Aqua-Regia: 1.1, Pitting: 0.8",
     "variants": [
       {
         "hardness": 58.0,
@@ -202,6 +226,9 @@ const STEEL_DATA = [
       "Mn": 0.7,
       "Si": 0.2
     },
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 28.0,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 58.0,
@@ -225,6 +252,9 @@ const STEEL_DATA = [
       "Mn": 0.5,
       "Si": 0.9
     },
+    "catra_tcc_mm": 720.0,
+    "toughness_ft_lbs": 8.5,
+    "corrosion_raw": "Acetic: 4.8, Aqua-Regia: 5.1, Pitting: 6.3",
     "variants": [
       {
         "hardness": 63.0,
@@ -247,6 +277,9 @@ const STEEL_DATA = [
       "Mn": 0.6,
       "Si": 0.4
     },
+    "catra_tcc_mm": 450.0,
+    "toughness_ft_lbs": 27.0,
+    "corrosion_raw": "8.0 (24hr test)",
     "variants": [
       {
         "hardness": 60.0,
@@ -269,6 +302,9 @@ const STEEL_DATA = [
       "Mn": 0.5,
       "Si": 0.3
     },
+    "catra_tcc_mm": 120.0,
+    "toughness_ft_lbs": 5.0,
+    "corrosion_raw": "Acetic: 10.9, Aqua-Regia: 12.4, Pitting: 13.3",
     "variants": [
       {
         "hardness": 60.0,
@@ -290,6 +326,9 @@ const STEEL_DATA = [
       "V": 14.5,
       "Mo": 1.3
     },
+    "catra_tcc_mm": 820.0,
+    "toughness_ft_lbs": 3.5,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 65.0,
@@ -311,6 +350,9 @@ const STEEL_DATA = [
       "Mn": 0.4,
       "Si": 0.2
     },
+    "catra_tcc_mm": 400.0,
+    "toughness_ft_lbs": 13.0,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 62.0,
@@ -334,6 +376,9 @@ const STEEL_DATA = [
       "Mn": 0.4,
       "Si": 0.9
     },
+    "catra_tcc_mm": 126.0,
+    "toughness_ft_lbs": 65.0,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 58.0,
@@ -369,6 +414,9 @@ const STEEL_DATA = [
       "V": 0.1,
       "Mo": 0.2
     },
+    "catra_tcc_mm": 310.0,
+    "toughness_ft_lbs": null,
+    "corrosion_raw": "Acetic: 13.0, Aqua-Regia: 13.0, Pitting: 13.0",
     "variants": [
       {
         "hardness": 57.0,
@@ -391,6 +439,9 @@ const STEEL_DATA = [
       "Mn": 1.0,
       "Si": 1.0
     },
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": null,
+    "corrosion_raw": "Acetic: 14.0, Aqua-Regia: 14.1, Pitting: 14.7",
     "variants": [
       {
         "hardness": 56.0,
@@ -413,6 +464,9 @@ const STEEL_DATA = [
       "Mn": 1.0,
       "Si": 1.0
     },
+    "catra_tcc_mm": 100.0,
+    "toughness_ft_lbs": 11.0,
+    "corrosion_raw": "Acetic: 12.2, Aqua-Regia: 12.3, Pitting: 12.8",
     "variants": [
       {
         "hardness": 58.0,
@@ -435,6 +489,9 @@ const STEEL_DATA = [
       "Mn": 0.5,
       "Si": 0.3
     },
+    "catra_tcc_mm": 360.0,
+    "toughness_ft_lbs": 38.0,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 58.0,
@@ -458,6 +515,9 @@ const STEEL_DATA = [
       "Mn": 0.5,
       "Si": 0.3
     },
+    "catra_tcc_mm": 85.0,
+    "toughness_ft_lbs": 15.0,
+    "corrosion_raw": "Acetic: 4.4, Aqua-Regia: 4.8, Pitting: 9.1",
     "variants": [
       {
         "hardness": 60.0,
@@ -479,6 +539,9 @@ const STEEL_DATA = [
       "Mn": 0.6,
       "Si": 0.4
     },
+    "catra_tcc_mm": 55.0,
+    "toughness_ft_lbs": 37.5,
+    "corrosion_raw": "4.0 (24hr test)",
     "variants": [
       {
         "hardness": 58.0,
@@ -514,6 +577,9 @@ const STEEL_DATA = [
       "Mn": 0.3,
       "Si": 0.35
     },
+    "catra_tcc_mm": 490.0,
+    "toughness_ft_lbs": 7.0,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 64.0,
@@ -549,6 +615,9 @@ const STEEL_DATA = [
       "Mn": 0.5,
       "Si": 0.5
     },
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 17.0,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 58.0,
@@ -572,6 +641,9 @@ const STEEL_DATA = [
       "Mn": 0.5,
       "Si": 0.3
     },
+    "catra_tcc_mm": 390.0,
+    "toughness_ft_lbs": null,
+    "corrosion_raw": "Acetic: 13.0, Aqua-Regia: 13.0, Pitting: 13.5",
     "variants": [
       {
         "hardness": 60.0,
@@ -595,6 +667,9 @@ const STEEL_DATA = [
       "Mn": 0.3,
       "Si": 0.2
     },
+    "catra_tcc_mm": 470.0,
+    "toughness_ft_lbs": null,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 62.0,
@@ -617,6 +692,9 @@ const STEEL_DATA = [
       "Mn": 0.5,
       "Si": 0.3
     },
+    "catra_tcc_mm": 470.0,
+    "toughness_ft_lbs": 5.5,
+    "corrosion_raw": "6.0 (24hr test)",
     "variants": [
       {
         "hardness": 60.0,
@@ -641,6 +719,9 @@ const STEEL_DATA = [
       "Mn": 0.35,
       "Si": 1.2
     },
+    "catra_tcc_mm": 520.0,
+    "toughness_ft_lbs": 30.0,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 60.0,
@@ -677,6 +758,9 @@ const STEEL_DATA = [
       "Mn": 0.3,
       "Si": 0.3
     },
+    "catra_tcc_mm": 530.0,
+    "toughness_ft_lbs": 17.0,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 62.0,
@@ -699,6 +783,9 @@ const STEEL_DATA = [
       "Mn": 0.3,
       "Si": 0.25
     },
+    "catra_tcc_mm": 290.0,
+    "toughness_ft_lbs": 5.0,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 60.0,
@@ -722,6 +809,9 @@ const STEEL_DATA = [
       "Mn": 0.4,
       "Si": 0.3
     },
+    "catra_tcc_mm": 124.0,
+    "toughness_ft_lbs": 7.0,
+    "corrosion_raw": "Acetic: 6.8, Aqua-Regia: 7.0, Pitting: 8.2",
     "variants": [
       {
         "hardness": 58.0,
@@ -757,6 +847,9 @@ const STEEL_DATA = [
       "Mn": 0.3,
       "Si": 0.8
     },
+    "catra_tcc_mm": 142.0,
+    "toughness_ft_lbs": 10.5,
+    "corrosion_raw": "Acetic: 11.4, Aqua-Regia: 11.4, Pitting: 13.5",
     "variants": [
       {
         "hardness": 61.0,
@@ -782,6 +875,9 @@ const STEEL_DATA = [
       "Mn": 0.4,
       "Si": 0.6
     },
+    "catra_tcc_mm": 685.0,
+    "toughness_ft_lbs": 7.0,
+    "corrosion_raw": "Acetic: 4.9, Aqua-Regia: 5.5, Pitting: 6.1",
     "variants": [
       {
         "hardness": 62.0,
@@ -805,6 +901,9 @@ const STEEL_DATA = [
       "Mn": 0.35,
       "Si": 0.25
     },
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 45.0,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 58.0,
@@ -829,6 +928,9 @@ const STEEL_DATA = [
       "Mn": 0.4,
       "Si": 0.4
     },
+    "catra_tcc_mm": 415.0,
+    "toughness_ft_lbs": 33.0,
+    "corrosion_raw": "10.0 (24hr test)",
     "variants": [
       {
         "hardness": 59.0,
@@ -853,6 +955,9 @@ const STEEL_DATA = [
       "Mn": 0.3,
       "Si": 0.3
     },
+    "catra_tcc_mm": 505.0,
+    "toughness_ft_lbs": 4.0,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 62.0,
@@ -877,6 +982,9 @@ const STEEL_DATA = [
       "Mn": 0.3,
       "Si": 0.6
     },
+    "catra_tcc_mm": 169.0,
+    "toughness_ft_lbs": 4.0,
+    "corrosion_raw": "9",
     "variants": [
       {
         "hardness": 61.0,
@@ -901,6 +1009,9 @@ const STEEL_DATA = [
       "Mn": 0.5,
       "Si": 0.5
     },
+    "catra_tcc_mm": 700.0,
+    "toughness_ft_lbs": 4.5,
+    "corrosion_raw": "8",
     "variants": [
       {
         "hardness": 63.0,
@@ -924,6 +1035,9 @@ const STEEL_DATA = [
       "N": 0.5,
       "Nb": 2.0
     },
+    "catra_tcc_mm": 580.0,
+    "toughness_ft_lbs": 20.0,
+    "corrosion_raw": "9.5",
     "variants": [
       {
         "hardness": 60.0,
@@ -959,6 +1073,9 @@ const STEEL_DATA = [
       "Nb": 3.0,
       "N": 0.8
     },
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 12.3,
+    "corrosion_raw": "visual coupon - qualitative",
     "variants": [
       {
         "hardness": 64.0,
@@ -983,6 +1100,9 @@ const STEEL_DATA = [
       "Mn": 0.3,
       "Si": 0.25
     },
+    "catra_tcc_mm": 1010.0,
+    "toughness_ft_lbs": 3.0,
+    "corrosion_raw": "Acetic: 6.7, Aqua-Regia: 7.1, Pitting: 11.8",
     "variants": [
       {
         "hardness": 68.0,
@@ -1007,6 +1127,9 @@ const STEEL_DATA = [
       "Mn": 0.4,
       "Si": 0.4
     },
+    "catra_tcc_mm": 118.0,
+    "toughness_ft_lbs": 5.0,
+    "corrosion_raw": "Acetic: 12.2, Aqua-Regia: 12.3, Pitting: 12.8",
     "variants": [
       {
         "hardness": 59.0,
@@ -1030,6 +1153,9 @@ const STEEL_DATA = [
       "Mn": 0.6,
       "Si": 0.4
     },
+    "catra_tcc_mm": 410.0,
+    "toughness_ft_lbs": 8.5,
+    "corrosion_raw": "Acetic: 11.5, Aqua-Regia: 11.5, Pitting: 11.5",
     "variants": [
       {
         "hardness": 60.0,
@@ -1053,6 +1179,9 @@ const STEEL_DATA = [
       "Mn": 1.0,
       "Si": 0.3
     },
+    "catra_tcc_mm": 270.0,
+    "toughness_ft_lbs": 15.0,
+    "corrosion_raw": "Acetic: 0.5, Aqua-Regia: 0.5, Pitting: 0.5",
     "variants": [
       {
         "hardness": 60.0,
@@ -1076,6 +1205,9 @@ const STEEL_DATA = [
       "Co": 12.0,
       "Mo": 5.0
     },
+    "catra_tcc_mm": 1130.0,
+    "toughness_ft_lbs": 2.5,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 67.0,
@@ -1101,6 +1233,9 @@ const STEEL_DATA = [
       "Mn": 0.3,
       "Si": 0.3
     },
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": null,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 64.0,
@@ -1124,6 +1259,9 @@ const STEEL_DATA = [
       "Nb": 3.0,
       "Co": 2.5
     },
+    "catra_tcc_mm": 740.0,
+    "toughness_ft_lbs": 4.1,
+    "corrosion_raw": "9.5 (24hr test)",
     "variants": [
       {
         "hardness": 62.0,
@@ -1145,6 +1283,9 @@ const STEEL_DATA = [
       "V": 12.0,
       "Mo": 2.5
     },
+    "catra_tcc_mm": 800.0,
+    "toughness_ft_lbs": 3.0,
+    "corrosion_raw": "Acetic: 12.8, Aqua-Regia: 13.4, Pitting: 16.5",
     "variants": [
       {
         "hardness": 64.0,
@@ -1166,6 +1307,9 @@ const STEEL_DATA = [
       "V": 4.0,
       "Mo": 2.0
     },
+    "catra_tcc_mm": 149.0,
+    "toughness_ft_lbs": 5.5,
+    "corrosion_raw": "Acetic: 10.9, Aqua-Regia: 11.1, Pitting: 11.1",
     "variants": [
       {
         "hardness": 60.0,
@@ -1188,6 +1332,9 @@ const STEEL_DATA = [
       "Mo": 2.0,
       "Nb": 0.5
     },
+    "catra_tcc_mm": 132.0,
+    "toughness_ft_lbs": 6.0,
+    "corrosion_raw": "7.5 (24hr test)",
     "variants": [
       {
         "hardness": 60.0,
@@ -1211,6 +1358,9 @@ const STEEL_DATA = [
       "Nb": 0.5,
       "N": 0.15
     },
+    "catra_tcc_mm": 555.0,
+    "toughness_ft_lbs": 6.5,
+    "corrosion_raw": "8.5",
     "variants": [
       {
         "hardness": 61.0,
@@ -1232,6 +1382,9 @@ const STEEL_DATA = [
       "V": 5.5,
       "Mo": 0.4
     },
+    "catra_tcc_mm": 625.0,
+    "toughness_ft_lbs": 8.0,
+    "corrosion_raw": "7",
     "variants": [
       {
         "hardness": 60.0,
@@ -1253,6 +1406,9 @@ const STEEL_DATA = [
       "V": 9.0,
       "Mo": 1.0
     },
+    "catra_tcc_mm": 760.0,
+    "toughness_ft_lbs": 4.5,
+    "corrosion_raw": "5.0 (24hr test)",
     "variants": [
       {
         "hardness": 61.0,
@@ -1276,6 +1432,9 @@ const STEEL_DATA = [
       "Mn": 0.4,
       "Si": 0.5
     },
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": null,
+    "corrosion_raw": "7.9",
     "variants": [
       {
         "hardness": 61.0,
@@ -1299,6 +1458,9 @@ const STEEL_DATA = [
       "Mn": 0.5,
       "Si": 0.3
     },
+    "catra_tcc_mm": 400.0,
+    "toughness_ft_lbs": 13.0,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 61.0,
@@ -1320,6 +1482,9 @@ const STEEL_DATA = [
       "V": 3.85,
       "Mo": 2.95
     },
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": null,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 62.0,
@@ -1341,6 +1506,9 @@ const STEEL_DATA = [
       "V": 8.0,
       "Mo": 3.6
     },
+    "catra_tcc_mm": 670.0,
+    "toughness_ft_lbs": 13.0,
+    "corrosion_raw": "Acetic: 5.3, Aqua-Regia: 5.8, Pitting: 9.3",
     "variants": [
       {
         "hardness": 62.0,
@@ -1363,6 +1531,9 @@ const STEEL_DATA = [
       "V": 4.2,
       "N": 1.55
     },
+    "catra_tcc_mm": 540.0,
+    "toughness_ft_lbs": 11.0,
+    "corrosion_raw": "Acetic: 18.2, Aqua-Regia: 18.2, Pitting: 20.2",
     "variants": [
       {
         "hardness": 60.0,
@@ -1387,6 +1558,9 @@ const STEEL_DATA = [
       "Mn": 0.5,
       "Si": 0.6
     },
+    "catra_tcc_mm": null,
+    "toughness_ft_lbs": 8.0,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 60.0,
@@ -1410,6 +1584,9 @@ const STEEL_DATA = [
       "Mn": 0.5,
       "Si": 0.4
     },
+    "catra_tcc_mm": 570.0,
+    "toughness_ft_lbs": 9.5,
+    "corrosion_raw": "Acetic: 9.6, Aqua-Regia: 9.9, Pitting: 11.2",
     "variants": [
       {
         "hardness": 61.0,
@@ -1432,6 +1609,9 @@ const STEEL_DATA = [
       "W": 10.0,
       "Co": 8.0
     },
+    "catra_tcc_mm": 910.0,
+    "toughness_ft_lbs": 4.5,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 67.0,
@@ -1453,6 +1633,9 @@ const STEEL_DATA = [
       "V": 1.3,
       "Mo": 1.5
     },
+    "catra_tcc_mm": 315.0,
+    "toughness_ft_lbs": 70.0,
+    "corrosion_raw": null,
     "variants": [
       {
         "hardness": 60.0,
@@ -1476,6 +1659,9 @@ const STEEL_DATA = [
       "Mn": 0.5,
       "Si": 0.4
     },
+    "catra_tcc_mm": 685.0,
+    "toughness_ft_lbs": 4.0,
+    "corrosion_raw": "Acetic: 6.8, Aqua-Regia: 7.1, Pitting: 9.1",
     "variants": [
       {
         "hardness": 65.0,

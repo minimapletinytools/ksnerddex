@@ -32,6 +32,8 @@
               <option value="edge_retention" selected>Edge Retention (1-12)</option>
               <option value="toughness">Toughness (1-10)</option>
               <option value="corrosion">Corrosion Resistance (0-10)</option>
+              <option value="catra_tcc_mm">CATRA TCC (mm)</option>
+              <option value="toughness_ft_lbs">Toughness (ft-lbs)</option>
             </select>
           </div>
           <div class="axis-group">
@@ -41,6 +43,8 @@
               <option value="edge_retention">Edge Retention (1-12)</option>
               <option value="toughness" selected>Toughness (1-10)</option>
               <option value="corrosion">Corrosion Resistance (0-10)</option>
+              <option value="catra_tcc_mm">CATRA TCC (mm)</option>
+              <option value="toughness_ft_lbs">Toughness (ft-lbs)</option>
             </select>
           </div>
         </div>
@@ -232,6 +236,27 @@
         <h4 class="filter-section-title">Chemical Composition</h4>
         <div id="compositionContainer" class="composition-list">
           <!-- Populate dynamically in JS -->
+        </div>
+      </div>
+
+      <!-- Raw Test Data -->
+      <div id="rawDataSection" class="variants-section" style="display:none">
+        <h4 class="filter-section-title">Raw Test Data (from KSN)</h4>
+        <div class="raw-data-grid">
+          <div class="raw-data-card" id="rawTccCard" style="display:none">
+            <span class="raw-data-label">CATRA TCC</span>
+            <span class="raw-data-value" id="rawTccVal">—</span>
+            <span class="raw-data-unit">mm</span>
+          </div>
+          <div class="raw-data-card" id="rawFtLbsCard" style="display:none">
+            <span class="raw-data-label">Toughness</span>
+            <span class="raw-data-value" id="rawFtLbsVal">—</span>
+            <span class="raw-data-unit">ft-lbs</span>
+          </div>
+          <div class="raw-data-card" id="rawCorrCard" style="display:none">
+            <span class="raw-data-label">Corrosion Test</span>
+            <span class="raw-data-value raw-data-value--sm" id="rawCorrVal">—</span>
+          </div>
         </div>
       </div>
 

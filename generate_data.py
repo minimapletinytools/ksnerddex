@@ -1,14 +1,55 @@
 import csv
 import json
 import os
+import re
 
-# Paths
-csv_path = "/Users/giraffe/kitchen/faucet/knifesteelnerds/ksn_sheet.csv"
-js_output_path = "/Users/giraffe/kitchen/faucet/knifesteelnerds/steels.js"
+# Paths (relative to this script)
+BASE = os.path.dirname(os.path.abspath(__file__))
+csv_path = os.path.join(BASE, "ksn_sheet.csv")
+enriched_csv_path = os.path.join(BASE, "ksn_steel_data.csv")
+js_output_path = os.path.join(BASE, "steels.js")
 
 if not os.path.exists(csv_path):
     print(f"Error: {csv_path} not found. Run fetch_google_sheet.py first.")
     exit(1)
+
+# --- Load enriched data (CATRA TCC, ft-lbs) from vision-extracted CSV ---
+enriched = {}
+if os.path.exists(enriched_csv_path):
+    with open(enriched_csv_path, encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            name = row["name"].strip()
+            enriched[name] = row
+    print(f"Loaded {len(enriched)} enriched steel entries")
+
+def _normalize(s):
+    """Lowercase, remove spaces/dashes/slashes for fuzzy matching."""
+    return re.sub(r'[\s\-/_]', '', s.lower())
+
+def lookup_enriched(steel_name):
+    """Find the best matching row in enriched data for a given steel name."""
+    # Direct hit
+    if steel_name in enriched:
+        return enriched[steel_name]
+    # Normalized match
+    norm = _normalize(steel_name)
+    for k, v in enriched.items():
+        if _normalize(k) == norm:
+            return v
+    # Partial match (e.g. "M390/20CV/204P" matches "M390" or "20CV")
+    parts = re.split(r'[/\s]+', steel_name)
+    for part in parts:
+        if len(part) >= 3:
+            for k, v in enriched.items():
+                if _normalize(part) in _normalize(k) or _normalize(k) in _normalize(part):
+                    return v
+    return None
+
+def safe_float(val):
+    try:
+        return float(val) if val and val.strip() else None
+    except (ValueError, AttributeError):
+        return None
 
 # Metallurgical specifications and typical/tested hardness values from Knife Steel Nerds articles
 # Larrin Thomas targets 61 HRC (Rc) for the standard baseline of most steels in his tests.
@@ -468,6 +509,12 @@ with open(csv_path, "r", encoding="utf-8") as f:
                     "comp": {"C": 1.0}
                 }
                 
+        # Look up enriched raw data
+        enr = lookup_enriched(name)
+        catra_tcc = safe_float(enr.get("catra_tcc_mm")) if enr else None
+        toughness_ft_lbs = safe_float(enr.get("toughness_ft_lbs")) if enr else None
+        corrosion_raw = (enr.get("corrosion_rating_raw") or "").strip() if enr else ""
+
         steel_entry = {
             "name": name,
             "type": steel_type,
@@ -475,6 +522,9 @@ with open(csv_path, "r", encoding="utf-8") as f:
             "price": meta["price"],
             "description": meta["desc"],
             "composition": meta["comp"],
+            "catra_tcc_mm": catra_tcc,
+            "toughness_ft_lbs": toughness_ft_lbs,
+            "corrosion_raw": corrosion_raw if corrosion_raw else None,
             "variants": []
         }
         

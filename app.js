@@ -286,6 +286,10 @@ document.addEventListener('DOMContentLoaded', () => {
       return { min: 0, max: 11 };
     } else if (key === 'corrosion') {
       return { min: -0.5, max: 10.5 };
+    } else if (key === 'catra_tcc_mm') {
+      return { min: 0, max: 1100 };
+    } else if (key === 'toughness_ft_lbs') {
+      return { min: 0, max: 60 };
     }
     return { min: undefined, max: undefined };
   }
@@ -345,6 +349,8 @@ document.addEventListener('DOMContentLoaded', () => {
                   `Toughness: ${p.toughness} / 10`,
                   `Edge Retention: ${p.edge_retention} / 12`,
                   `Corrosion Resistance: ${p.corrosion} / 10`,
+                  ...(p.catra_tcc_mm != null ? [`CATRA TCC: ${p.catra_tcc_mm} mm`] : []),
+                  ...(p.toughness_ft_lbs != null ? [`Toughness: ${p.toughness_ft_lbs} ft-lbs`] : []),
                   `Price: ${p.price}`
                 ];
               }
@@ -488,6 +494,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (key === 'toughness') return variant.toughness;
       if (key === 'edge_retention') return variant.edge_retention;
       if (key === 'corrosion') return steel.corrosion;
+      if (key === 'catra_tcc_mm') return steel.catra_tcc_mm ?? null;
+      if (key === 'toughness_ft_lbs') return steel.toughness_ft_lbs ?? null;
       return 0;
     };
 
@@ -503,11 +511,12 @@ document.addEventListener('DOMContentLoaded', () => {
         plottedVariants = steel.variants;
       }
 
-      // Map raw points
-      const points = plottedVariants.map(v => {
+      // Map raw points — skip steels that have no value for raw axes
+      const points = plottedVariants.flatMap(v => {
         const rawX = getValue(steel, v, xKey);
         const rawY = getValue(steel, v, yKey);
-        
+        if (rawX == null || rawY == null) return [];
+
         // Jitter Offset Logic for Overlapping Points
         const key = `${rawX.toFixed(2)},${rawY.toFixed(2)}`;
         let finalX = rawX;
@@ -536,6 +545,8 @@ document.addEventListener('DOMContentLoaded', () => {
           toughness: v.toughness,
           edge_retention: v.edge_retention,
           corrosion: steel.corrosion,
+          catra_tcc_mm: steel.catra_tcc_mm ?? null,
+          toughness_ft_lbs: steel.toughness_ft_lbs ?? null,
           price: steel.price,
           type: steel.type
         };
@@ -797,12 +808,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
     gaugeToughnessVal.textContent = `${defVariant.toughness}/10`;
     gaugeToughnessFill.style.width = `${defVariant.toughness * 10}%`;
-    
+
     gaugeEdgeVal.textContent = `${defVariant.edge_retention}/12`;
     gaugeEdgeFill.style.width = `${(defVariant.edge_retention / 12) * 100}%`;
-    
+
     gaugeCorrosionVal.textContent = `${steel.corrosion}/10`;
     gaugeCorrosionFill.style.width = `${steel.corrosion * 10}%`;
+
+    // Raw test data section
+    const rawSection = document.getElementById('rawDataSection');
+    const rawTccCard = document.getElementById('rawTccCard');
+    const rawFtLbsCard = document.getElementById('rawFtLbsCard');
+    const rawCorrCard = document.getElementById('rawCorrCard');
+    const hasTcc = steel.catra_tcc_mm != null;
+    const hasFtLbs = steel.toughness_ft_lbs != null;
+    const hasCorr = steel.corrosion_raw;
+    rawSection.style.display = (hasTcc || hasFtLbs || hasCorr) ? '' : 'none';
+    rawTccCard.style.display = hasTcc ? '' : 'none';
+    rawFtLbsCard.style.display = hasFtLbs ? '' : 'none';
+    rawCorrCard.style.display = hasCorr ? '' : 'none';
+    if (hasTcc) document.getElementById('rawTccVal').textContent = steel.catra_tcc_mm;
+    if (hasFtLbs) document.getElementById('rawFtLbsVal').textContent = steel.toughness_ft_lbs;
+    if (hasCorr) document.getElementById('rawCorrVal').textContent = steel.corrosion_raw;
 
     compositionContainer.innerHTML = '';
     const comp = steel.composition || {};
