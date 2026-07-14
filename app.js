@@ -923,7 +923,6 @@ document.addEventListener('DOMContentLoaded', () => {
       // Restore 2D mode
       document.getElementById('mainChart').style.display = 'block';
       document.getElementById('chart3d').style.display   = 'none';
-      if (!chart) initChart();
       updateChart(filtered);
     }
     renderLegend(filtered);
