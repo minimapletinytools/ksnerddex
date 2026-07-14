@@ -1113,56 +1113,22 @@ document.addEventListener('DOMContentLoaded', () => {
       const N = 5;
       ctx.save();
 
-      // ── Z-slice XY planes ──────────────────────────────────────────────────
-      // Draw back→front so closer planes paint over far ones.
+      // ── Single sliding XY focus plane ─────────────────────────────────────
+      // One grid at the current focus position — moves with the slider.
       const fmt = v => Math.abs(v) >= 100 ? Math.round(v).toString() : v.toFixed(1);
-
-      for (let zi = N; zi >= 0; zi--) {
-        const zn = zi / N;
-        const gt = this._focusFade(Math.abs(zn - this.zFocus));
-
-        const inFocus = gt > 0.5;
-        ctx.strokeStyle = inFocus ? zc : gc;
-        ctx.lineWidth   = inFocus ? 0.9 : 0.5;
-        ctx.globalAlpha = gt * (inFocus ? 0.45 : 0.18);
-        ctx.setLineDash(inFocus ? [] : [2, 5]);
-
-        for (let i = 0; i <= N; i++) {
-          const xn = i / N;
-          const v0 = this._project(xn, 0, zn, L), v1 = this._project(xn, 1, zn, L);
-          ctx.beginPath(); ctx.moveTo(v0.x, v0.y); ctx.lineTo(v1.x, v1.y); ctx.stroke();
-          const yn = i / N;
-          const h0 = this._project(0, yn, zn, L), h1 = this._project(1, yn, zn, L);
-          ctx.beginPath(); ctx.moveTo(h0.x, h0.y); ctx.lineTo(h1.x, h1.y); ctx.stroke();
-        }
-        ctx.setLineDash([]);
-
-        // Axis labels at this slice — fade with the same gt curve
-        // Font size: ~6px at floor, ~10px near focus
-        const lSize = Math.round(6 + gt * 4);
-        ctx.font = `${lSize}px Inter, sans-serif`;
-
-        // X-axis labels below the bottom edge of this slice (every other tick)
-        ctx.globalAlpha = gt * 0.85;
-        ctx.fillStyle = tc;
-        ctx.textAlign = 'center';
-        for (let i = 0; i <= N; i += 2) {
-          const xn = i / N;
-          const v  = this.xRange[0] + xn * (this.xRange[1] - this.xRange[0]);
-          const p  = this._project(xn, 0, zn, L);
-          ctx.fillText(fmt(v), p.x, p.y + lSize + 3);
-        }
-
-        // Y-axis labels left of the left edge of this slice (every other tick)
-        ctx.textAlign = 'right';
-        for (let i = 0; i <= N; i += 2) {
-          const yn = i / N;
-          const v  = this.yRange[0] + yn * (this.yRange[1] - this.yRange[0]);
-          const p  = this._project(0, yn, zn, L);
-          ctx.fillText(fmt(v), p.x - 5, p.y + 3);
-        }
+      const fz = this.zFocus;
+      ctx.strokeStyle = zc;
+      ctx.lineWidth   = 1;
+      ctx.globalAlpha = 0.45;
+      for (let i = 0; i <= N; i++) {
+        const xn = i / N;
+        const v0 = this._project(xn, 0, fz, L), v1 = this._project(xn, 1, fz, L);
+        ctx.beginPath(); ctx.moveTo(v0.x, v0.y); ctx.lineTo(v1.x, v1.y); ctx.stroke();
+        const yn = i / N;
+        const h0 = this._project(0, yn, fz, L), h1 = this._project(1, yn, fz, L);
+        ctx.beginPath(); ctx.moveTo(h0.x, h0.y); ctx.lineTo(h1.x, h1.y); ctx.stroke();
       }
-      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
       ctx.globalAlpha = 1;
 
       // ── Box edges along Z (connecting the planes at corners) ──────────────
@@ -1184,9 +1150,20 @@ document.addEventListener('DOMContentLoaded', () => {
       const za = this._project(0,0,0,L), zb = this._project(0,0,1,L);
       ctx.beginPath(); ctx.moveTo(za.x,za.y); ctx.lineTo(zb.x,zb.y); ctx.stroke();
 
-      // ── Z-axis tick labels (on the z-axis line itself) ────────────────────
-      ctx.font = '10px Inter, sans-serif';
-      ctx.fillStyle = '#c4b5fd'; ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+      // ── Tick labels (X, Y at z=0; Z along the z-axis) ────────────────────
+      ctx.font = '10px Inter, sans-serif'; ctx.globalAlpha = 1;
+
+      ctx.fillStyle = tc; ctx.textAlign = 'center';
+      for (let i = 0; i <= N; i++) {
+        const xn = i/N, v = this.xRange[0] + xn*(this.xRange[1]-this.xRange[0]);
+        const p = this._project(xn,0,0,L); ctx.fillText(fmt(v), p.x, p.y+15);
+      }
+      ctx.textAlign = 'right';
+      for (let i = 0; i <= N; i++) {
+        const yn = i/N, v = this.yRange[0] + yn*(this.yRange[1]-this.yRange[0]);
+        const p = this._project(0,yn,0,L); ctx.fillText(fmt(v), p.x-7, p.y+3);
+      }
+      ctx.fillStyle = '#c4b5fd'; ctx.textAlign = 'left';
       for (let i = 0; i <= N; i++) {
         const zn = i/N, v = this.zRange[0] + zn*(this.zRange[1]-this.zRange[0]);
         const p = this._project(0,0,zn,L); ctx.fillText(fmt(v), p.x+6, p.y-5);
