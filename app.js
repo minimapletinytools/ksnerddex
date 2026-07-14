@@ -990,6 +990,15 @@ document.addEventListener('DOMContentLoaded', () => {
       return null;
     }
 
+    // Shared easing: steep initial drop, then levels off toward the floor.
+    // Uses (1-x)^2.5: drops ~27% in first 10% of range, then gentler tail.
+    _focusFade(dist) {
+      const hw = this.FOCUS_W / 2;
+      if (dist <= hw) return 1;
+      const x = Math.min(1, (dist - hw) / 0.5);
+      return Math.max(0.06, Math.pow(1 - x, 2.5));
+    }
+
     _norm(v, range) {
       if (range[1] === range[0]) return 0.5;
       return (v - range[0]) / (range[1] - range[0]);
@@ -1052,12 +1061,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const zn = this._norm(pt.z, this.zRange);
         const { x, y } = this._project(xn, yn, zn, L);
 
-        // Focus effect — nothing fades below 25% so everything stays readable,
-        // but in-focus layer is clearly bright/large vs out-of-focus ghost layer
+        // Focus effect — power-curve: steep initial drop then slower tail
         const dist = Math.abs(zn - this.zFocus);
-        const hw   = this.FOCUS_W / 2;
-        // t=1 in focus band, falls to 0.25 floor over ~0.55 of the z-range
-        const t    = dist <= hw ? 1 : Math.max(0.25, 1 - (dist - hw) / 0.55);
+        const t    = Math.max(0.25, this._focusFade(dist));
         // size: in-focus 5.5px, out-of-focus minimum 3.75px
         const r    = 5 * (0.65 + 0.45 * t);
         const isH  = hoveredSteelName === pt.s.name;
@@ -1086,12 +1092,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         ctx.restore();
 
-        // Labels: show for all points, opacity tracks t so out-of-focus labels
-        // recede but never fully vanish (t floor is 0.25 → label at ~33% opacity)
+        // Labels: font size + weight track t; opacity too
+        const fSize = Math.round(7 + t * 4.5);  // 7px far → 11.5px in-focus
         ctx.save();
-        ctx.globalAlpha = Math.min(1, t * 1.3) * (isH ? 1 : 0.9);
+        ctx.globalAlpha = Math.min(1, t * 1.25) * (isH ? 1 : 0.88);
         ctx.fillStyle = tc;
-        ctx.font = t > 0.7 ? `bold 9px Inter, sans-serif` : `9px Inter, sans-serif`;
+        ctx.font = t > 0.65 ? `bold ${fSize}px Inter, sans-serif` : `${fSize}px Inter, sans-serif`;
         ctx.textBaseline = 'middle';
         ctx.fillText(pt.s.name, x + fr + 4, y);
         ctx.restore();
@@ -1109,15 +1115,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // ── Z-slice XY planes ──────────────────────────────────────────────────
       // Draw back→front so closer planes paint over far ones.
-      // Each slice gets a full X-Y grid; opacity and color track z-focus.
+      const fmt = v => Math.abs(v) >= 100 ? Math.round(v).toString() : v.toFixed(1);
+
       for (let zi = N; zi >= 0; zi--) {
         const zn = zi / N;
-        const dist = Math.abs(zn - this.zFocus);
-        const hw   = this.FOCUS_W / 2;
-        // t=1 at focus, floor at 0.06 so far planes are ghostly but present
-        const gt = dist <= hw ? 1.0 : Math.max(0.06, 1 - (dist - hw) / 0.5);
+        const gt = this._focusFade(Math.abs(zn - this.zFocus));
 
-        // In-focus slice: visible purple lines. Far slices: dim neutral lines.
         const inFocus = gt > 0.5;
         ctx.strokeStyle = inFocus ? zc : gc;
         ctx.lineWidth   = inFocus ? 0.9 : 0.5;
@@ -1125,14 +1128,38 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.setLineDash(inFocus ? [] : [2, 5]);
 
         for (let i = 0; i <= N; i++) {
-          // Vertical lines (constant x, varying y)
           const xn = i / N;
           const v0 = this._project(xn, 0, zn, L), v1 = this._project(xn, 1, zn, L);
           ctx.beginPath(); ctx.moveTo(v0.x, v0.y); ctx.lineTo(v1.x, v1.y); ctx.stroke();
-          // Horizontal lines (constant y, varying x)
           const yn = i / N;
           const h0 = this._project(0, yn, zn, L), h1 = this._project(1, yn, zn, L);
           ctx.beginPath(); ctx.moveTo(h0.x, h0.y); ctx.lineTo(h1.x, h1.y); ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        // Axis labels at this slice — fade with the same gt curve
+        // Font size: ~6px at floor, ~10px near focus
+        const lSize = Math.round(6 + gt * 4);
+        ctx.font = `${lSize}px Inter, sans-serif`;
+
+        // X-axis labels below the bottom edge of this slice (every other tick)
+        ctx.globalAlpha = gt * 0.85;
+        ctx.fillStyle = tc;
+        ctx.textAlign = 'center';
+        for (let i = 0; i <= N; i += 2) {
+          const xn = i / N;
+          const v  = this.xRange[0] + xn * (this.xRange[1] - this.xRange[0]);
+          const p  = this._project(xn, 0, zn, L);
+          ctx.fillText(fmt(v), p.x, p.y + lSize + 3);
+        }
+
+        // Y-axis labels left of the left edge of this slice (every other tick)
+        ctx.textAlign = 'right';
+        for (let i = 0; i <= N; i += 2) {
+          const yn = i / N;
+          const v  = this.yRange[0] + yn * (this.yRange[1] - this.yRange[0]);
+          const p  = this._project(0, yn, zn, L);
+          ctx.fillText(fmt(v), p.x - 5, p.y + 3);
         }
       }
       ctx.setLineDash([]);
@@ -1157,22 +1184,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const za = this._project(0,0,0,L), zb = this._project(0,0,1,L);
       ctx.beginPath(); ctx.moveTo(za.x,za.y); ctx.lineTo(zb.x,zb.y); ctx.stroke();
 
-      // ── Tick labels ───────────────────────────────────────────────────────
-      const fmt = v => Math.abs(v) >= 100 ? Math.round(v).toString() : v.toFixed(1);
+      // ── Z-axis tick labels (on the z-axis line itself) ────────────────────
       ctx.font = '10px Inter, sans-serif';
-
-      ctx.fillStyle = tc; ctx.textAlign = 'center';
-      for (let i = 0; i <= N; i++) {
-        const xn = i/N, v = this.xRange[0] + xn*(this.xRange[1]-this.xRange[0]);
-        const p = this._project(xn,0,0,L); ctx.fillText(fmt(v), p.x, p.y+15);
-      }
-      ctx.textAlign = 'right';
-      for (let i = 0; i <= N; i++) {
-        const yn = i/N, v = this.yRange[0] + yn*(this.yRange[1]-this.yRange[0]);
-        const p = this._project(0,yn,0,L); ctx.fillText(fmt(v), p.x-7, p.y+3);
-      }
-      // Z ticks upper-right of each z tick on the z-axis
-      ctx.fillStyle = '#c4b5fd'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#c4b5fd'; ctx.textAlign = 'left'; ctx.globalAlpha = 1;
       for (let i = 0; i <= N; i++) {
         const zn = i/N, v = this.zRange[0] + zn*(this.zRange[1]-this.zRange[0]);
         const p = this._project(0,0,zn,L); ctx.fillText(fmt(v), p.x+6, p.y-5);
