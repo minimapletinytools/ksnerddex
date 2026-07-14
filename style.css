@@ -1024,6 +1024,38 @@ body.light-theme .patreon-card {
   text-decoration: underline;
 }
 
+.community-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: var(--border-radius-md);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  margin-top: 8px;
+}
+
+.community-link:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.github-link {
+  background: #24292e;
+  color: #fff !important;
+}
+
+body.light-theme .github-link {
+  background: #1b1f23;
+}
+
+.reddit-link {
+  background: #ff4500;
+  color: #fff !important;
+}
+
 .patreon-link {
   display: flex;
   align-items: center;
@@ -1042,5 +1074,128 @@ body.light-theme .patreon-card {
 
 .patreon-link:hover {
   opacity: 0.9;
+}
+
+/* ── 3D Z-Axis controls ──────────────────────────────────── */
+
+.axis-group--divider {
+  border-left: 1px solid var(--panel-border);
+  padding-left: 12px;
+  margin-left: 4px;
+}
+
+.z-axis-toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+}
+
+.z-axis-toggle-label:hover { color: #a78bfa; }
+
+.z-axis-toggle-label input[type="checkbox"] {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #a78bfa;
+  border-radius: 3px;
+  cursor: pointer;
+  background: transparent;
+  transition: background var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.z-axis-toggle-label input[type="checkbox"]:checked {
+  background: #a78bfa;
+}
+
+.z-axis-toggle-label input[type="checkbox"]:checked::after {
+  content: '✓';
+  display: block;
+  color: #fff;
+  font-size: 10px;
+  text-align: center;
+  line-height: 12px;
+}
+
+#chart3d {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Z-Focus bar */
+.z-focus-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px 14px;
+  border-top: 1px solid var(--panel-border);
+  background: rgba(167, 139, 250, 0.04);
+}
+
+.z-focus-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #a78bfa;
+  white-space: nowrap;
+  min-width: 58px;
+}
+
+.z-focus-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    rgba(167,139,250,0.15) 0%,
+    rgba(167,139,250,0.15) var(--fill-pct, 50%),
+    rgba(167,139,250,0.15) var(--fill-pct, 50%),
+    rgba(167,139,250,0.15) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.z-focus-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(167,139,250,0.25);
+}
+
+.z-focus-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 8px rgba(167,139,250,0.6);
+  cursor: pointer;
+  margin-top: -7px;
+  transition: box-shadow var(--transition-fast);
+}
+
+.z-focus-slider::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 14px rgba(167,139,250,0.9);
+}
+
+.z-focus-readout {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #c4b5fd;
+  min-width: 60px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 

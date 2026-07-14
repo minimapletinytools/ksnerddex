@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let hoveredSteelName = null;
   let selectedSteelName = null;
   let currentTheme = 'dark'; // 'dark' or 'light'
+  let renderer3d = null;     // Canvas3D instance (null when 3D is off)
 
   // --- DOM ELEMENTS ---
   // Header
@@ -24,7 +25,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const themeIcon = document.getElementById('themeIcon');
   const xAxisSelect = document.getElementById('xAxisSelect');
   const yAxisSelect = document.getElementById('yAxisSelect');
-  
+  const zAxisEnabled = document.getElementById('zAxisEnabled');
+  const zAxisGroup   = document.getElementById('zAxisGroup');
+  const zAxisSelect  = document.getElementById('zAxisSelect');
+  const zFocusBar    = document.getElementById('zFocusBar');
+  const zFocusSlider = document.getElementById('zFocusSlider');
+  const zFocusReadout = document.getElementById('zFocusReadout');
+
   // Info & Credits Modal
   const infoToggle = document.getElementById('infoToggle');
   const infoModal = document.getElementById('infoModal');
@@ -503,11 +510,12 @@ document.addEventListener('DOMContentLoaded', () => {
         plottedVariants = steel.variants;
       }
 
-      // Map raw points
-      const points = plottedVariants.map(v => {
+      // Map raw points — skip variants that have no value for the selected axes
+      const points = plottedVariants.flatMap(v => {
         const rawX = getValue(steel, v, xKey);
         const rawY = getValue(steel, v, yKey);
-        
+        if (rawX == null || rawY == null) return [];
+
         // Jitter Offset Logic for Overlapping Points
         const key = `${rawX.toFixed(2)},${rawY.toFixed(2)}`;
         let finalX = rawX;
@@ -894,9 +902,362 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- GENERAL APP UPDATE DISPATCH ---
   function updateApp() {
     const filtered = getFilteredSteels();
-    updateChart(filtered);
+    if (zAxisEnabled.checked) {
+      // Show the 3D canvas first so the browser computes its layout dimensions,
+      // then create/update the renderer inside a rAF so _syncSize() reads real px.
+      document.getElementById('mainChart').style.display = 'none';
+      document.getElementById('chart3d').style.display   = 'block';
+
+      const xKey   = xAxisSelect.value, yKey = yAxisSelect.value, zKey = zAxisSelect.value;
+      const xLabel = xAxisSelect.options[xAxisSelect.selectedIndex].text;
+      const yLabel = yAxisSelect.options[yAxisSelect.selectedIndex].text;
+      const zLabel = zAxisSelect.options[zAxisSelect.selectedIndex].text;
+
+      requestAnimationFrame(() => {
+        if (!renderer3d) {
+          renderer3d = new Canvas3D(document.getElementById('chart3d'), {
+            getSteelColor: getSteelColor,
+            getTheme: () => currentTheme,
+            onHover: (name) => { hoveredSteelName = name; renderLegend(getFilteredSteels()); },
+            onSelect: (steel) => { selectedSteelName = steel.name; openSteelDetails(steel.name); },
+          });
+        }
+        renderer3d.setData(filtered, xKey, yKey, zKey, xLabel, yLabel, zLabel);
+        updateZFocusReadout();
+      });
+    } else {
+      // Restore 2D mode
+      document.getElementById('mainChart').style.display = 'block';
+      document.getElementById('chart3d').style.display   = 'none';
+      updateChart(filtered);
+    }
     renderLegend(filtered);
   }
+
+  function updateZFocusReadout() {
+    if (!renderer3d) return;
+    const zn = parseInt(zFocusSlider.value) / 1000;
+    const [zMin, zMax] = renderer3d.zRange;
+    const val = zMin + zn * (zMax - zMin);
+    zFocusReadout.textContent = Number.isFinite(val) ? val.toFixed(1) : '—';
+  }
+
+  // ─── Canvas3D ─────────────────────────────────────────────────────────────
+  class Canvas3D {
+    constructor(canvas, opts) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext('2d');
+      this.opts = opts;
+      this.data = [];
+      this.xRange = [0, 1]; this.yRange = [0, 1]; this.zRange = [0, 1];
+      this.xLabel = ''; this.yLabel = ''; this.zLabel = '';
+      this.xKey = ''; this.yKey = ''; this.zKey = '';
+      this.zFocus = 0.5;  // normalized 0–1
+      this.FOCUS_W = 0.20; // width of focus band
+      this.Z_ANG = 32 * Math.PI / 180;
+      this.Z_SCALE = 0.38; // bigger = more visible depth separation between layers
+      this._hits = [];
+      this._raf = null;
+      this._resizeObs = new ResizeObserver(() => { this._syncSize(); if (this.data.length) this.render(); });
+      this._resizeObs.observe(canvas.parentElement);
+      canvas.addEventListener('mousemove', e => this._onMouseMove(e));
+      canvas.addEventListener('mouseleave', () => { this._hover(null); });
+      canvas.addEventListener('click',     e => this._onClick(e));
+    }
+
+    setData(steels, xKey, yKey, zKey, xLabel, yLabel, zLabel) {
+      this.xKey = xKey; this.yKey = yKey; this.zKey = zKey;
+      this.xLabel = xLabel; this.yLabel = yLabel; this.zLabel = zLabel;
+      const pts = [];
+      for (const s of steels) {
+        const def = s.variants.find(v => v.is_default) || s.variants[0];
+        const x = this._val(s, def, xKey);
+        const y = this._val(s, def, yKey);
+        const z = this._val(s, def, zKey);
+        if (x == null || y == null || z == null) continue;
+        pts.push({ s, v: def, x, y, z });
+      }
+      const xs = pts.map(p => p.x), ys = pts.map(p => p.y), zs = pts.map(p => p.z);
+      this.xRange = [Math.min(...xs), Math.max(...xs)];
+      this.yRange = [Math.min(...ys), Math.max(...ys)];
+      this.zRange = [Math.min(...zs), Math.max(...zs)];
+      this.data = pts;
+      this._syncSize();
+      this.render();
+    }
+
+    setZFocus(v) { this.zFocus = v; this.render(); }
+
+    _val(steel, variant, key) {
+      if (key === 'hardness')       return variant.hardness;
+      if (key === 'toughness')      return variant.toughness ?? null;
+      if (key === 'edge_retention') return variant.edge_retention ?? null;
+      if (key === 'corrosion')      return steel.corrosion ?? null;
+      return null;
+    }
+
+    // Shared easing: steep initial drop, then levels off toward the floor.
+    // Uses (1-x)^2.5: drops ~27% in first 10% of range, then gentler tail.
+    _focusFade(dist) {
+      const hw = this.FOCUS_W / 2;
+      if (dist <= hw) return 1;
+      const x = Math.min(1, (dist - hw) / 0.5);
+      return Math.max(0.06, Math.pow(1 - x, 2.5));
+    }
+
+    _norm(v, range) {
+      if (range[1] === range[0]) return 0.5;
+      return (v - range[0]) / (range[1] - range[0]);
+    }
+
+    _syncSize() {
+      const p = this.canvas.parentElement;
+      if (!p) return;
+      this.canvas.width  = p.clientWidth;
+      this.canvas.height = p.clientHeight;
+    }
+
+    // Project normalized (xn, yn, zn) → screen coords
+    // Z-axis goes upper-RIGHT at Z_ANG above horizontal (+x direction)
+    _project(xn, yn, zn, L) {
+      return {
+        x: L.left + xn * L.pw + zn * L.pw * this.Z_SCALE * Math.cos(this.Z_ANG),
+        y: L.top  + (1 - yn) * L.ph - zn * L.ph * this.Z_SCALE * Math.sin(this.Z_ANG),
+      };
+    }
+
+    _layout() {
+      const W = this.canvas.width, H = this.canvas.height;
+      const zs = this.Z_SCALE, ca = Math.cos(this.Z_ANG), sa = Math.sin(this.Z_ANG);
+      // Solve for pw/ph so the max-z corner (xn=1,yn=1,zn=1) stays inside canvas
+      const pw = Math.floor((W - 82) / (1 + zs * ca));
+      const ph = Math.floor((H - 70) / (1 + zs * sa));
+      return {
+        left: 62,
+        top:  18 + Math.round(ph * zs * sa), // shift down so z=1 top row clears edge
+        pw, ph, W, H,
+      };
+    }
+
+    render() {
+      const ctx = this.ctx;
+      const L = this._layout();
+      const W = L.W, H = L.H;
+      const dark = this.opts.getTheme() === 'dark';
+      const bg   = dark ? '#0b0f19' : '#f8fafc';
+      const gc   = dark ? 'rgba(255,255,255,0.055)' : 'rgba(0,0,0,0.055)';
+      const ac   = dark ? 'rgba(255,255,255,0.22)'  : 'rgba(0,0,0,0.18)';
+      const tc   = dark ? '#9ca3af' : '#64748b';
+      const zc   = '#a78bfa';
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      this._drawGrid(ctx, L, gc, ac, zc, tc);
+
+      // Sort back→front by z (descending zn so back drawn first)
+      const sorted = [...this.data].sort((a, b) =>
+        this._norm(b.z, this.zRange) - this._norm(a.z, this.zRange));
+
+      this._hits = [];
+      for (const pt of sorted) {
+        const xn = this._norm(pt.x, this.xRange);
+        const yn = this._norm(pt.y, this.yRange);
+        const zn = this._norm(pt.z, this.zRange);
+        const { x, y } = this._project(xn, yn, zn, L);
+
+        // Focus effect — power-curve: steep initial drop then slower tail
+        const dist = Math.abs(zn - this.zFocus);
+        const t    = Math.max(0.25, this._focusFade(dist));
+        // size: in-focus 5.5px, out-of-focus minimum 3.75px
+        const r    = 5 * (0.65 + 0.45 * t);
+        const isH  = hoveredSteelName === pt.s.name;
+        const isSel = selectedSteelName === pt.s.name;
+        const fr   = isH ? r * 1.4 : r;
+        const alpha = t * (isH || isSel ? 1.0 : 0.88);
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.arc(x, y, fr, 0, Math.PI * 2);
+        ctx.fillStyle   = this.opts.getSteelColor(pt.s.name, isH);
+        ctx.strokeStyle = dark ? `rgba(255,255,255,${0.15 + t * 0.2})` : `rgba(0,0,0,${0.1 + t * 0.15})`;
+        ctx.lineWidth   = isH ? 2 : 1;
+        ctx.fill();
+        ctx.stroke();
+
+        // Glow ring for in-focus hovered point
+        if (isH && t > 0.6) {
+          ctx.beginPath();
+          ctx.arc(x, y, fr + 4, 0, Math.PI * 2);
+          ctx.strokeStyle = this.opts.getSteelColor(pt.s.name, true);
+          ctx.globalAlpha = alpha * 0.35;
+          ctx.lineWidth   = 2;
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Labels: font size + weight track t; opacity too
+        const fSize = Math.round(7 + t * 4.5);  // 7px far → 11.5px in-focus
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, t * 1.25) * (isH ? 1 : 0.88);
+        ctx.fillStyle = tc;
+        ctx.font = t > 0.65 ? `bold ${fSize}px Inter, sans-serif` : `${fSize}px Inter, sans-serif`;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(pt.s.name, x + fr + 4, y);
+        ctx.restore();
+
+        this._hits.push({ x, y, r: Math.max(fr, 5), s: pt.s, v: pt.v });
+      }
+
+      // Draw Z focus band indicator
+      this._drawFocusBand(ctx, L, zc);
+    }
+
+    _drawGrid(ctx, L, gc, ac, zc, tc) {
+      const N = 5;
+      ctx.save();
+
+      // ── Single sliding XY focus plane ─────────────────────────────────────
+      // One grid at the current focus position — moves with the slider.
+      const fmt = v => Math.abs(v) >= 100 ? Math.round(v).toString() : v.toFixed(1);
+      const fz = this.zFocus;
+      ctx.strokeStyle = zc;
+      ctx.lineWidth   = 1;
+      ctx.globalAlpha = 0.45;
+      for (let i = 0; i <= N; i++) {
+        const xn = i / N;
+        const v0 = this._project(xn, 0, fz, L), v1 = this._project(xn, 1, fz, L);
+        ctx.beginPath(); ctx.moveTo(v0.x, v0.y); ctx.lineTo(v1.x, v1.y); ctx.stroke();
+        const yn = i / N;
+        const h0 = this._project(0, yn, fz, L), h1 = this._project(1, yn, fz, L);
+        ctx.beginPath(); ctx.moveTo(h0.x, h0.y); ctx.lineTo(h1.x, h1.y); ctx.stroke();
+      }
+      // ── Connector lines: each X/Y tick at z=0 → same position on focus plane
+      ctx.strokeStyle = zc; ctx.lineWidth = 0.7; ctx.globalAlpha = 0.28;
+      ctx.setLineDash([3, 4]);
+      for (let i = 0; i <= N; i++) {
+        // X ticks along bottom edge
+        const xn = i / N;
+        const ax = this._project(xn, 0, 0, L), bx = this._project(xn, 0, fz, L);
+        ctx.beginPath(); ctx.moveTo(ax.x, ax.y); ctx.lineTo(bx.x, bx.y); ctx.stroke();
+        // Y ticks along left edge
+        const yn = i / N;
+        const ay = this._project(0, yn, 0, L), by = this._project(0, yn, fz, L);
+        ctx.beginPath(); ctx.moveTo(ay.x, ay.y); ctx.lineTo(by.x, by.y); ctx.stroke();
+      }
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+
+      // ── Box edges along Z (connecting the planes at corners) ──────────────
+      ctx.strokeStyle = gc; ctx.lineWidth = 0.5; ctx.globalAlpha = 0.3;
+      for (const [xn, yn] of [[0,0],[1,0],[0,1],[1,1]]) {
+        const p0 = this._project(xn, yn, 0, L), p1 = this._project(xn, yn, 1, L);
+        ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // ── Main axes ─────────────────────────────────────────────────────────
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = ac;
+      const xa = this._project(0,0,0,L), xb = this._project(1,0,0,L);
+      ctx.beginPath(); ctx.moveTo(xa.x,xa.y); ctx.lineTo(xb.x,xb.y); ctx.stroke();
+      const ya = this._project(0,0,0,L), yb = this._project(0,1,0,L);
+      ctx.beginPath(); ctx.moveTo(ya.x,ya.y); ctx.lineTo(yb.x,yb.y); ctx.stroke();
+      ctx.strokeStyle = zc;
+      const za = this._project(0,0,0,L), zb = this._project(0,0,1,L);
+      ctx.beginPath(); ctx.moveTo(za.x,za.y); ctx.lineTo(zb.x,zb.y); ctx.stroke();
+
+      // ── Tick labels (X, Y at z=0; Z along the z-axis) ────────────────────
+      ctx.font = '10px Inter, sans-serif'; ctx.globalAlpha = 1;
+
+      ctx.fillStyle = tc; ctx.textAlign = 'center';
+      for (let i = 0; i <= N; i++) {
+        const xn = i/N, v = this.xRange[0] + xn*(this.xRange[1]-this.xRange[0]);
+        const p = this._project(xn,0,0,L); ctx.fillText(fmt(v), p.x, p.y+15);
+      }
+      ctx.textAlign = 'right';
+      for (let i = 0; i <= N; i++) {
+        const yn = i/N, v = this.yRange[0] + yn*(this.yRange[1]-this.yRange[0]);
+        const p = this._project(0,yn,0,L); ctx.fillText(fmt(v), p.x-7, p.y+3);
+      }
+      ctx.fillStyle = '#c4b5fd'; ctx.textAlign = 'left';
+      for (let i = 0; i <= N; i++) {
+        const zn = i/N, v = this.zRange[0] + zn*(this.zRange[1]-this.zRange[0]);
+        const p = this._project(0,0,zn,L); ctx.fillText(fmt(v), p.x+6, p.y+10);
+      }
+
+      // ── Axis labels ───────────────────────────────────────────────────────
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillStyle = tc; ctx.textAlign = 'center';
+      const xm = this._project(0.5,0,0,L); ctx.fillText(this.xLabel, xm.x, xm.y+36);
+      const ym = this._project(0,0.5,0,L);
+      ctx.save(); ctx.translate(ym.x-44, ym.y); ctx.rotate(-Math.PI/2);
+      ctx.textAlign = 'center'; ctx.fillText(this.yLabel, 0, 0); ctx.restore();
+      // Z label sits above/right of the midpoint of the z-axis
+      ctx.fillStyle = zc; ctx.textAlign = 'left';
+      const zm = this._project(0,0,0.55,L); ctx.fillText(this.zLabel, zm.x+8, zm.y-10);
+
+      ctx.restore();
+    }
+
+    _drawFocusBand(ctx, L, zc) {
+      const p = this._project(0, 0, this.zFocus, L);
+      ctx.save();
+      // Glow ring
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
+      ctx.strokeStyle = '#c4b5fd';
+      ctx.lineWidth   = 1.5;
+      ctx.globalAlpha = 0.35;
+      ctx.stroke();
+      // Filled dot
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+      ctx.fillStyle   = '#c4b5fd';
+      ctx.globalAlpha = 0.95;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    _hover(name) {
+      if (hoveredSteelName !== name) {
+        hoveredSteelName = name;
+        this.opts.onHover(name);
+        this.render();
+      }
+    }
+
+    _onMouseMove(e) {
+      const r = this.canvas.getBoundingClientRect();
+      const mx = (e.clientX - r.left) * (this.canvas.width / r.width);
+      const my = (e.clientY - r.top)  * (this.canvas.height / r.height);
+      let best = null, bestD = Infinity;
+      for (const h of this._hits) {
+        const d = Math.hypot(mx - h.x, my - h.y);
+        if (d < h.r + 8 && d < bestD) { bestD = d; best = h; }
+      }
+      this._hover(best ? best.s.name : null);
+      this.canvas.style.cursor = best ? 'pointer' : 'default';
+    }
+
+    _onClick(e) {
+      const r = this.canvas.getBoundingClientRect();
+      const mx = (e.clientX - r.left) * (this.canvas.width / r.width);
+      const my = (e.clientY - r.top)  * (this.canvas.height / r.height);
+      let best = null, bestD = Infinity;
+      for (const h of this._hits) {
+        const d = Math.hypot(mx - h.x, my - h.y);
+        if (d < h.r + 10 && d < bestD) { bestD = d; best = h; }
+      }
+      if (best) { selectedSteelName = best.s.name; this.opts.onSelect(best.s); this.render(); }
+    }
+
+    destroy() {
+      this._resizeObs.disconnect();
+    }
+  }
+  // ─────────────────────────────────────────────────────────────────────────
 
   // --- EVENTS REGISTER ---
   steelSearch.addEventListener('input', updateApp);
@@ -910,10 +1271,27 @@ document.addEventListener('DOMContentLoaded', () => {
     closeSteelDetails();
     updateApp();
   });
-  
+
   yAxisSelect.addEventListener('change', () => {
     closeSteelDetails();
     updateApp();
+  });
+
+  zAxisEnabled.addEventListener('change', () => {
+    const on = zAxisEnabled.checked;
+    zAxisGroup.style.display  = on ? 'flex' : 'none';
+    zFocusBar.style.display   = on ? 'flex' : 'none';
+    if (!on && renderer3d) { renderer3d.destroy(); renderer3d = null; }
+    closeSteelDetails();
+    updateApp();
+  });
+
+  zAxisSelect.addEventListener('change', () => { closeSteelDetails(); updateApp(); });
+
+  zFocusSlider.addEventListener('input', () => {
+    const zn = parseInt(zFocusSlider.value) / 1000;
+    if (renderer3d) { renderer3d.setZFocus(zn); }
+    updateZFocusReadout();
   });
 
   // --- INIT START ---
